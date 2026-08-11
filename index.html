@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos — index</title>
+<style>
+  :root {
+    --bg: #f3f4ee;
+    --ink: #14181a;
+    --muted: #5b6058;
+    --border: #d3d6c9;
+    --accent: #1f4f78;
+    --link-visited: #4a3d78;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101210;
+      --ink: #dfe3d8;
+      --muted: #8c9285;
+      --border: #292c26;
+      --accent: #7fb2de;
+      --link-visited: #b1a3e0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101210; --ink: #dfe3d8; --muted: #8c9285; --border: #292c26;
+    --accent: #7fb2de; --link-visited: #b1a3e0;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f4ee; --ink: #14181a; --muted: #5b6058; --border: #d3d6c9;
+    --accent: #1f4f78; --link-visited: #4a3d78;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 24px 60px; }
+  .kicker {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 4px 0 14px;
+  }
+
+  #list { display: flex; flex-direction: column; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .row:last-child { border-bottom: none; }
+
+  .path {
+    flex: 0 0 auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .path:hover { text-decoration: underline; }
+  .path:visited { color: var(--link-visited); }
+
+  .title {
+    flex: 0 0 auto;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+  }
+
+  .desc {
+    flex: 1 1 0%;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+  }
+
+  .meta {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .meta .updated { font-variant-numeric: tabular-nums; }
+  .meta .tags { display: none; }
+  @media (min-width: 720px) {
+    .meta .tags { display: inline; }
+  }
+
+  .empty, .error { color: var(--muted); font-style: italic; padding: 6px 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .copy-btn {
+    flex: 0 0 auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 8px;
+    cursor: pointer;
+    min-width: 60px;
+  }
+  .copy-btn:hover { color: var(--ink); border-color: var(--muted); }
+  .copy-btn[data-state="copied"] { color: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="kicker">internal</div>
+  <h1>Demo index</h1>
+  <div id="list"></div>
+</main>
+
+<script>
+  // Add a slug here whenever a new demo/<slug>/ folder with a META.json is added.
+  const DEMOS = ["vendio-demo"];
+
+  const list = document.getElementById("list");
+
+  if (DEMOS.length === 0) {
+    list.innerHTML = '<div class="empty">Nothing published yet.</div>';
+  }
+
+  DEMOS.forEach(async (slug) => {
+    const row = document.createElement("div");
+    list.appendChild(row);
+    try {
+      const res = await fetch(`/${slug}/META.json`);
+      if (!res.ok) throw new Error(res.status);
+      const meta = await res.json();
+      row.className = "row";
+      row.innerHTML = `
+        <a class="path" href="/${slug}">/${slug}</a>
+        <span class="title">${meta.title || ""}</span>
+        <span class="desc" title="${meta.description || ""}">${meta.description || ""}</span>
+        <span class="meta">
+          <span class="author">${meta.author || ""}</span>
+          <span class="updated">${meta.lastUpdated || ""}</span>
+          <span class="tags">${(meta.tags || []).join(", ")}</span>
+        </span>
+        <button type="button" class="copy-btn" data-slug="${slug}">Copy URL</button>
+      `;
+    } catch (e) {
+      row.className = "error";
+      row.textContent = `/${slug} — couldn't read META.json`;
+    }
+  });
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+
+  list.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".copy-btn");
+    if (!btn) return;
+    const url = `${location.origin}/${btn.dataset.slug}`;
+    const original = btn.textContent;
+    try {
+      await copyText(url);
+      btn.textContent = "Copied";
+      btn.dataset.state = "copied";
+    } catch (err) {
+      btn.textContent = "Failed";
+    }
+    setTimeout(() => {
+      btn.textContent = original;
+      delete btn.dataset.state;
+    }, 1500);
+  });
+</script>
+</body>
+</html>
