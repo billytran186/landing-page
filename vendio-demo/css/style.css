@@ -363,7 +363,16 @@ img {
 .product-thumb {
   height: 46px;
   background: #f4f5f6;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   border-radius: 8px;
+}
+.product-thumb-1 {
+  background-image: url('../assets/img/coffee-machine-1.jpg');
+}
+.product-thumb-2 {
+  background-image: url('../assets/img/coffee-machine-2.jpg');
 }
 .product-name {
   font-size: 11.5px;
@@ -513,7 +522,6 @@ img {
 .problem-card p {
   font-size: 15px;
   line-height: 1.5;
-  color: var(--text-muted);
 }
 .problem-card-dark {
   background: var(--ink);
@@ -661,7 +669,16 @@ img {
   width: 100%;
   height: 90px;
   background: #e9eaec;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   border-radius: 10px;
+}
+.compare-thumb-1 {
+  background-image: url('../assets/img/coffee-machine-1.jpg');
+}
+.compare-thumb-2 {
+  background-image: url('../assets/img/coffee-machine-2.jpg');
 }
 .compare-col span {
   font-family: var(--font-display);
@@ -705,7 +722,13 @@ img {
   height: 64px;
   flex-shrink: 0;
   background: #e9eaec;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   border-radius: 10px;
+}
+.next-step-thumb-1 {
+  background-image: url('../assets/img/coffee-machine-1.jpg');
 }
 .next-step-info {
   display: flex;
@@ -1234,6 +1257,10 @@ img {
 }
 
 .hs-form-override .hbspt-form {
+  width: 100%;
+}
+
+.hs-form-override .hs-input {
   width: 100%;
 }
 
