@@ -522,7 +522,6 @@ img {
 .problem-card p {
   font-size: 15px;
   line-height: 1.5;
-  color: var(--color-gray-200);
 }
 .problem-card-dark {
   background: var(--ink);
@@ -530,6 +529,11 @@ img {
   position: relative;
   overflow: hidden;
 }
+
+.problem-card-dark p {
+  color: var(--color-gray-200);
+}
+
 .problem-card-dark::before {
   content: "";
   position: absolute;
