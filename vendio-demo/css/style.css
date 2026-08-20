@@ -1309,3 +1309,7 @@ img {
 .hs-form-override .hs-form-field {
   margin-top: 12px;
 }
+
+fieldset {
+  border: none;
+}
