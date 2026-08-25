@@ -518,5 +518,17 @@
     </main>
 
     <script src="js/script.js"></script>
+    <script>
+      setTimeout(function () {
+        if (
+          document.visibilityState === 'visible' &&
+          typeof gtag === 'function'
+        ) {
+          gtag('event', 'vendio_engaged_5s', {
+            engagement_time_msec: 5000
+          });
+        }
+      }, 5000);
+    </script>
   </body>
 </html>
