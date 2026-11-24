@@ -1,512 +1,447 @@
 <!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<base href="/vendio-demo/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendio Commerce | AI shopping assistant for online retail</title>
+<meta name="description" content="Vendio Commerce is an AI shopping assistant for online retail. Through natural, two-way conversations it helps shoppers discover the right products, compare options and buy with confidence, without leaving your store.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&amp;family=Source+Serif+4:ital,wght@1,400;1,500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0A6AAE}a:hover{color:#0F1419}
+.vd{font-family:Inter,system-ui,sans-serif;color:#0F1419;-webkit-font-smoothing:antialiased;line-height:1.55}
+.vd *{box-sizing:border-box}
+.vd h1,.vd h2,.vd h3,.vd h4,.vd p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#0A6AAE}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h2{font-size:clamp(34px,4.4vw,56px);font-weight:300;letter-spacing:-.035em;line-height:1.08}
+.lede{font-size:18px;line-height:1.7;color:#4A5560}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-dark{background:#0F1419;color:#ffffff}.btn-dark:hover{background:#22303C;color:#ffffff}
+.btn-ghost{background:transparent;color:#0F1419;border-color:#B9C5CF}.btn-ghost:hover{border-color:#0F1419;color:#0F1419}
+.btn-light{background:#ffffff;color:#0F1419}.btn-light:hover{background:#E8F3FC;color:#0F1419}
+.tlink{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;color:#0F1419;display:inline-flex;gap:12px;align-items:center;min-height:44px}
+.tlink:hover{color:#0A6AAE}
+.tlink-light{color:#ffffff}.tlink-light:hover{color:#7CC8FA}
+.gradline{height:2px;background:linear-gradient(90deg,#e91e8f,#a855f7,#22d3ee)}
+@media (max-width:900px){.wrap{padding:0 20px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr) !important}.pgrid > *{grid-column:auto !important;grid-row:auto !important}}
+.vd input,.vd textarea{font-family:inherit;font-size:15px;color:#0F1419}
+.vd input:focus,.vd textarea:focus{outline:2px solid #1E9DF1;outline-offset:1px}
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <base href="/vendio-demo/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Vendio — Every confident purchase starts with a better conversation.
-    </title>
-    <meta
-      name="description"
-      content="Vendio helps your shoppers discover, compare and choose, grounded in your own catalogue, on your own site."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Google Tag Manager -->
+.sc-tab{width:100%;display:block;text-align:left;border-radius:14px;padding:16px 18px;margin-bottom:8px;cursor:pointer;font-family:inherit;color:#0F1419;min-height:44px;background:transparent;border:1px solid transparent}
+.sc-tab[aria-selected="true"]{background:#ffffff;border-color:#1E9DF1;box-shadow:0 6px 16px rgba(13,20,34,.06)}
+details.faq{border-bottom:1px solid #D3DCE3}
+details.faq summary{list-style:none;padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;font-size:18px;font-weight:500;letter-spacing:-.01em;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+.faq-sign::after{content:"+";font-size:26px;font-weight:300;width:32px;display:inline-block;text-align:center}
+details.faq[open] .faq-sign::after{content:"\2212"}
+html{scroll-behavior:smooth}
+</style>
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-T5ZZS75T');</script>
 <!-- End Google Tag Manager -->
-  </head>
-  <body>
-    <!-- Google Tag Manager (noscript) -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5ZZS75T"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-    <main>
-      <!-- hero -->
-      <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <h1>
-              Every confident purchase starts with
-              <em>a better conversation.</em>
-            </h1>
-            <p class="lede">
-              Vendio helps your shoppers discover, compare and choose, grounded
-              in your own catalogue, on your own site.
-            </p>
-            <div class="hero-cta">
-              <a href="#form" class="btn btn-gradient btn-lg"
-                >Book a live Demo</a
-              >
-              <span class="hero-note"
-                >We build a live demo with your product categories.</span
-              >
-            </div>
-          </div>
+<div class="vd" style="width: 100%; background: #ffffff">
 
-          <div class="chat-card" aria-hidden="true">
-            <div class="chat-card-head">
-              <div class="chat-card-title">
-                <img
-                  src="assets/img/vendio-logo.png"
-                  alt=""
-                  class="chat-logo"
-                />
-                <span>Coffee Expert</span>
-              </div>
-              <span class="chat-live">Live</span>
-            </div>
-            <div class="chat-body">
-              <div class="bubble bubble-user vmsg" style="animation-delay: 0s">
-                I want a coffee machine with a grinder for around $1,000.
-              </div>
-              <div class="bubble bubble-bot vmsg" style="animation-delay: 2s">
-                Happy to help. Do you want it simple and automatic, or more
-                control over the shot?
-              </div>
-              <div class="chip-row vmsg" style="animation-delay: 3.4s">
-                <span class="chip chip-active">Easy and automatic</span>
-                <span class="chip">More control</span>
-              </div>
-              <div class="bubble bubble-bot vmsg" style="animation-delay: 5.4s">
-                Then these three are worth a look. All have a built-in grinder
-                and one-touch milk.
-              </div>
-              <div class="product-grid vmsg" style="animation-delay: 7s">
-                <div class="product-card">
-                  <div class="product-thumb product-thumb-1"></div>
-                  <div class="product-name">Espresso Pro</div>
-                  <div class="product-price">$1,099</div>
-                  <div class="product-desc">One-touch milk</div>
-                </div>
-                <div class="product-card">
-                  <div class="product-thumb product-thumb-2"></div>
-                  <div class="product-name">Brew Master</div>
-                  <div class="product-price">$999</div>
-                  <div class="product-desc">Fastest to first cup</div>
-                </div>
-                <div class="product-card">
-                  <div class="product-thumb"></div>
-                  <div class="product-name">Bambino Plus</div>
-                  <div class="product-price">$849</div>
-                  <div class="product-desc">Smallest footprint</div>
-                </div>
-              </div>
-              <div class="chip-row vmsg" style="animation-delay: 9s">
-                <span class="chip chip-dark">Compare these three</span>
-                <span class="chip">Add to cart</span>
-              </div>
-            </div>
-            <div class="chat-input">
-              <span>Ask me anything…</span>
-              <span class="caret"></span>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Hero -->
+<section style="padding: 88px 0 96px; background: linear-gradient(180deg,#F5F8FB 0%,#ffffff 100%); overflow: hidden">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 24px; display: inline-flex; align-items: center; gap: 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,#e91e8f,#22d3ee)"></span>Vendio Commerce · Agentic AI</p>
+<h1 style="font-size: clamp(44px,6vw,80px); font-weight: 200; letter-spacing: -.045em; line-height: 1.02; margin-bottom: 20px">AI shopping assistant for <span class="serif" style="font-weight: 400">online retail</span></h1>
+<p style="font-size: clamp(22px,2.2vw,28px); font-weight: 500; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 24px; color: #22303C">Turn easier shopping into more sales.</p>
+<p class="lede" style="max-width: 520px">Meet Vendio Commerce. Through natural, two-way conversations, it helps shoppers discover the right products, compare options and buy with confidence, without leaving your store.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
+<a class="btn btn-dark" href="#experience">See Vendio in action
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<a class="btn btn-ghost" href="#book-demo">Book a personalised demo</a>
+</div>
+<p style="margin-top: 28px; font-size: 13px; color: #56616B"><span style="font-weight: 600; color: #0F1419">Find. Compare. Choose. Buy.</span> One guided shopping experience.</p>
+</div>
 
-      <!-- problem -->
-      <section class="problem">
-        <div class="wrap">
-          <h2 class="section-title">
-            Every unanswered question is <em>a potential lost sale</em>
-          </h2>
-          <div class="problem-grid">
-            <div class="problem-card">
-              <div class="eyebrow">What shoppers ask</div>
-              <div class="ask-box">
-                <div class="ask-rotator">
-                  <span class="ask-line vask" style="animation-delay: 0s"
-                    >Which one is right for me?</span
-                  >
-                  <span class="ask-line vask" style="animation-delay: 5s"
-                    >Does this sofa fit my living room? Help me check the
-                    size.</span
-                  >
-                  <span class="ask-line vask" style="animation-delay: 10s"
-                    >What's the best option within my budget?</span
-                  >
-                  <span class="ask-line vask" style="animation-delay: 15s"
-                    >What's the difference between these two?</span
-                  >
-                </div>
-                <span class="ask-arrow">↑</span>
-              </div>
-              <p>
-                The questions a search bar can't answer, and the ones that
-                decide whether they buy.
-              </p>
-            </div>
-            <div class="problem-card problem-card-dark">
-              <div class="eyebrow eyebrow-accent">With Vendio</div>
-              <p>
-                Your AI Sales Assistant acts like your best in-store
-                salesperson.
-              </p>
-              <ul class="dark-list">
-                <li>Understands shopper intents</li>
-                <li>Answers questions in real time</li>
-                <li>Compares options and explains differences</li>
-                <li>Helps customers choose with confidence</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Hero product mock -->
+<div style="flex: 1 1 500px; min-width: 0; position: relative">
+<div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 20px; box-shadow: 0 30px 80px rgba(13,20,34,.12); overflow: hidden">
+<div style="height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 16px; border-bottom: 1px solid #EDF1F4; background: #FAFBFC">
+<span style="width: 9px; height: 9px; border-radius: 50%; background: #D3DCE3"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #D3DCE3"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #D3DCE3"></span>
+<span style="margin: 0 auto; font-size: 11px; color: #56616B; background: #EEF2F5; border-radius: 999px; padding: 4px 28px">yourstore.com.au</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+<div style="background: #F3F6F9; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<div style="background: #E3EBF2; border-radius: 14px; height: 170px; display: grid; place-items: center">
+<svg width="150" height="80" viewBox="0 0 150 80" role="img" aria-label="Running shoe illustration"><path d="M10 52 C 20 50 34 40 46 26 C 52 20 60 20 66 26 C 74 34 86 38 104 40 C 124 42 138 46 140 56 L 140 62 L 10 62 Z" fill="#22303C"></path><path d="M8 62 H142 V68 C 142 71 140 72 137 72 H 13 C 10 72 8 71 8 68 Z" fill="#ffffff" stroke="#B9C5CF"></path><path d="M54 32 L 70 40 M 60 28 L 76 36 M 66 26 L 82 34" stroke="#1E9DF1" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</div>
+<div style="font-size: 15px; font-weight: 600">Everyday Runner</div>
+<div style="font-size: 12px; color: #56616B">Cushioned · Road · Neutral</div>
+</div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 420px">
+<div style="display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #EDF1F4">
+<svg width="20" height="20" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="vmark2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e91e8f"></stop><stop offset=".5" stop-color="#a855f7"></stop><stop offset="1" stop-color="#22d3ee"></stop></linearGradient></defs><path d="M5 7 L15 24 L25 7" fill="none" stroke="url(#vmark2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-size: 13px; font-weight: 600">Vendio</span>
+<span style="font-size: 11px; color: #56616B">Product expert</span>
+<span style="margin-left: auto; font-size: 11px; color: #1F7A55; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #00B87A"></span>Online</span>
+</div>
+<div style="align-self: flex-end; max-width: 88%; background: #0F1419; color: #ffffff; font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 14px 14px 4px 14px">I need running shoes for everyday training. Under $200.</div>
+<div style="align-self: flex-start; max-width: 90%; background: #F3F6F9; font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 14px 14px 14px 4px">Happy to help. Will you mostly run on roads or trails?</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<span style="font-size: 11px; border: 1px solid #0F1419; background: #0F1419; color: #ffffff; border-radius: 999px; padding: 5px 10px">Roads</span>
+<span style="font-size: 11px; border: 1px solid #C5D0D8; border-radius: 999px; padding: 5px 10px">Trails</span>
+<span style="font-size: 11px; border: 1px solid #C5D0D8; border-radius: 999px; padding: 5px 10px">A bit of both</span>
+</div>
+<div style="align-self: flex-start; max-width: 90%; background: #F3F6F9; font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 14px 14px 14px 4px">Great. For daily road training, here's a strong match:</div>
+<div style="border: 1px solid #E1E8ED; border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: center">
+<div style="width: 52px; height: 52px; border-radius: 10px; background: #E3EBF2; flex: none"></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 12px; font-weight: 600">Everyday Runner</div>
+<div style="font-size: 11px; color: #56616B">$179 · In stock · Sizes 7–12</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<span style="flex: 1; text-align: center; font-size: 11px; font-weight: 600; background: #0F1419; color: #ffffff; border-radius: 999px; padding: 8px">Add to cart</span>
+<span style="flex: 1; text-align: center; font-size: 11px; font-weight: 600; border: 1px solid #C5D0D8; border-radius: 999px; padding: 8px">Compare options</span>
+</div>
+<div style="margin-top: auto; border: 1px solid #E1E8ED; border-radius: 12px; padding: 10px 12px; font-size: 11px; color: #56616B">Ask about sizes, fit or comparisons…</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-      <!-- product experience -->
-      <section class="experience">
-        <div class="wrap">
-          <div class="experience-head">
-            <h2 class="section-title">
-              See how the conversation works. <em>An interface that adapts.</em>
-            </h2>
-            <p class="lede">
-              Guided questions, real product cards, side-by-side comparison and
-              a clear next step, all inside one window, all from your own
-              product data.
-            </p>
-          </div>
+<!-- Value strip -->
+<div style="border-top: 1px solid #E1E8ED; border-bottom: 1px solid #E1E8ED">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding-top: 28px; padding-bottom: 28px">
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF6FD; color: #0A6AAE; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></div>
+<div><div style="font-size: 14px; font-weight: 600">Better discovery</div><div style="font-size: 13px; color: #56616B">Find relevant products faster</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF6FD; color: #0A6AAE; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div><div style="font-size: 14px; font-weight: 600">Confident decisions</div><div style="font-size: 13px; color: #56616B">Turn questions into buying intent</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: center">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #EEF6FD; color: #0A6AAE; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"></circle><circle cx="17" cy="19.5" r="1.4" fill="currentColor"></circle></svg></div>
+<div><div style="font-size: 14px; font-weight: 600">Connected commerce</div><div style="font-size: 13px; color: #56616B">Move from guidance to action</div></div>
+</div>
+</div>
+</div>
 
-          <div class="experience-grid">
-            <div class="card compare-card">
-              <h3>Side-by-side comparison</h3>
-              <p>
-                The shopper picks the products. Vendio shows only what differs,
-                not a spec dump.
-              </p>
-              <div class="compare-table">
-                <div class="compare-header">
-                  <div></div>
-                  <div class="compare-col">
-                    <div class="compare-thumb compare-thumb-1"></div>
-                    <span>Espresso Pro</span>
-                  </div>
-                  <div class="compare-col">
-                    <div class="compare-thumb compare-thumb-2"></div>
-                    <span>Brew Master</span>
-                  </div>
-                </div>
-                <div class="compare-row">
-                  <span>Price</span><span>$1,099</span><span>$999</span>
-                </div>
-                <div class="compare-row">
-                  <span>Grinder</span><span>Built in</span><span>Built in</span>
-                </div>
-                <div class="compare-row">
-                  <span>Milk</span><span>Automatic</span
-                  ><span>Manual wand</span>
-                </div>
-                <div class="compare-row">
-                  <span>First cup</span><span>40 sec</span><span>3 sec</span>
-                </div>
-                <div class="compare-row">
-                  <span>Milk texture</span><span>Preset, 3 levels</span
-                  ><span>Full manual control</span>
-                </div>
-                <div class="compare-row">
-                  <span>Water tank</span><span>2.0 L</span><span>2.3 L</span>
-                </div>
-                <div class="compare-row">
-                  <span>Bench space</span><span>33 cm</span><span>35 cm</span>
-                </div>
-                <div class="compare-row">
-                  <span>Warranty</span><span>2 years</span><span>2 years</span>
-                </div>
-                <div class="compare-row">
-                  <span>Best for</span><span>One-touch ease</span
-                  ><span>Speed and control</span>
-                </div>
-              </div>
-            </div>
+<!-- Platform overview -->
+<section id="platform" style="padding: 112px 0">
+<div class="wrap">
+<div style="max-width: 860px; margin: 0 auto 56px; text-align: center">
+<p class="eyebrow" style="margin-bottom: 20px">The Vendio Commerce platform</p>
+<h2 class="h2" style="margin-bottom: 20px">Everything you need to sell through conversation. <span class="serif">In one platform.</span></h2>
+<p class="lede" style="max-width: 700px; margin: 0 auto">At its heart is the AI Sales Assistant, the agent your shoppers talk to. Around it sit the tools that power, control and measure every conversation.</p>
+</div>
 
-            <div class="experience-side">
-              <div class="card">
-                <h3>Then a clear next step</h3>
-                <p>
-                  Add to cart, signal what they like, or compare — inside the
-                  same window.
-                </p>
-                <div class="next-step-chat">
-                  <div class="chat-card-head">
-                    <div class="chat-card-title">
-                      <img
-                        src="assets/img/vendio-logo.png"
-                        alt=""
-                        class="chat-logo"
-                      />
-                      <span>Coffee Expert</span>
-                    </div>
-                    <span class="chat-live">Live</span>
-                  </div>
-                  <div class="next-step-product">
-                    <div class="next-step-thumb next-step-thumb-1"></div>
-                    <div class="next-step-info">
-                      <div class="product-name">Espresso Pro</div>
-                      <div class="product-desc">
-                        Built-in grinder · one-touch milk
-                      </div>
-                    </div>
-                    <div class="next-step-price">$1,099</div>
-                  </div>
-                  <div class="pill-row">
-                    <span class="pill vring" style="animation-delay: 0s"
-                      ><span
-                        class="pill-fill vfill"
-                        style="animation-delay: 0s"
-                      ></span
-                      ><span
-                        class="pill-label vlabel"
-                        style="animation-delay: 0s"
-                        >Add to cart</span
-                      ></span
-                    >
-                    <span class="pill vring" style="animation-delay: 4s"
-                      ><span
-                        class="pill-fill vfill"
-                        style="animation-delay: 4s"
-                      ></span
-                      ><span
-                        class="pill-label vlabel"
-                        style="animation-delay: 4s"
-                        >I like this</span
-                      ></span
-                    >
-                    <span class="pill vring" style="animation-delay: 8s"
-                      ><span
-                        class="pill-fill vfill"
-                        style="animation-delay: 8s"
-                      ></span
-                      ><span
-                        class="pill-label vlabel"
-                        style="animation-delay: 8s"
-                        >Compare</span
-                      ></span
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="card">
-                <h3>What that means commercially</h3>
-                <div class="outcome-list">
-                  <div class="outcome-row">
-                    <span>Finds the right product faster</span
-                    ><span class="arrow">→</span
-                    ><span class="outcome-result"
-                      >Better engagement, stronger conversion</span
-                    >
-                  </div>
-                  <div class="outcome-row">
-                    <span>Understands the differences</span
-                    ><span class="arrow">→</span
-                    ><span class="outcome-result"
-                      >Less hesitation, fewer abandoned sessions</span
-                    >
-                  </div>
-                  <div class="outcome-row">
-                    <span>Buys with greater confidence</span
-                    ><span class="arrow">→</span
-                    ><span class="outcome-result"
-                      >More completed purchases</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Platform video -->
+<div style="position: relative; border-radius: 24px; overflow: hidden; background: #0D1422; color: #ffffff; aspect-ratio: 16 / 9; min-height: 320px">
+<div class="gradline" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2"></div>
+<div aria-hidden="true" style="position: absolute; right: 6%; top: 14%; width: 34%; background: #141F33; border: 1px solid #26324A; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; opacity: .9">
+<div style="align-self: flex-end; background: #ffffff; color: #0F1419; font-size: 12px; padding: 7px 11px; border-radius: 12px 12px 4px 12px">Waterproof jacket under $250?</div>
+<div style="align-self: flex-start; background: #26324A; font-size: 12px; padding: 7px 11px; border-radius: 12px 12px 12px 4px">Here are 3 options. Want them compared?</div>
+<div style="height: 44px; border-radius: 10px; background: #26324A"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 6%; top: 18%; width: 30%; height: 38%; border: 1px solid #26324A; border-radius: 14px; background: #111A2B"></div>
+<div style="position: absolute; inset: 0; display: grid; place-items: center">
+<button type="button" aria-label="Play video: Where shoppers meet Vendio" style="width: 96px; height: 96px; border-radius: 50%; border: 0; background: #ffffff; box-shadow: 0 0 0 12px rgba(255,255,255,.12); display: grid; place-items: center; cursor: pointer">
+<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#0F1419"></path></svg>
+</button>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 32px; background: linear-gradient(0deg, rgba(13,20,34,.95), rgba(13,20,34,0)); display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<div>
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #7CC8FA; margin-bottom: 8px">Watch</p>
+<p style="font-size: clamp(22px,2.4vw,32px); font-weight: 300; letter-spacing: -.02em">Where shoppers meet <span class="serif">Vendio</span></p>
+</div>
+<span style="font-size: 13px; color: #DCE3EA; border: 1px solid #36435C; border-radius: 999px; padding: 6px 14px">1:30</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 0; margin-top: 28px">
+<div style="padding-right: 20px"><p style="font-size: 12px; font-weight: 600; color: #e91e8f; letter-spacing: .2em; margin-bottom: 6px">01</p><h3 style="font-size: 17px; font-weight: 500; margin-bottom: 4px">On your website</h3><p style="font-size: 14px; color: #56616B">A floating assistant, search bar or full-page experience.</p></div>
+<div style="padding: 0 20px; border-left: 1px solid #D3DCE3"><p style="font-size: 12px; font-weight: 600; color: #a855f7; letter-spacing: .2em; margin-bottom: 6px">02</p><h3 style="font-size: 17px; font-weight: 500; margin-bottom: 4px">In the conversation</h3><p style="font-size: 14px; color: #56616B">The AI Sales Assistant guides, compares and recommends.</p></div>
+<div style="padding: 0 20px; border-left: 1px solid #D3DCE3"><p style="font-size: 12px; font-weight: 600; color: #6A8CF4; letter-spacing: .2em; margin-bottom: 6px">03</p><h3 style="font-size: 17px; font-weight: 500; margin-bottom: 4px">At the cart</h3><p style="font-size: 14px; color: #56616B">Add to cart with live stock, without leaving the chat.</p></div>
+<div style="padding-left: 20px; border-left: 1px solid #D3DCE3"><p style="font-size: 12px; font-weight: 600; color: #0E9DB5; letter-spacing: .2em; margin-bottom: 6px">04</p><h3 style="font-size: 17px; font-weight: 500; margin-bottom: 4px">In AI assistants</h3><p style="font-size: 14px; color: #56616B">Your catalogue, agent-ready for ChatGPT and Gemini.</p></div>
+</div>
+<p style="font-size: 12px; color: #56616B; margin-top: 20px; text-align: center">Video placeholder: replace with the final platform video.</p>
 
-      <!-- why vendio + proof -->
-      <section class="why">
-        <div class="wrap why-grid">
-          <div class="why-copy">
-            <h2 class="section-title">
-              See it working on your products
-              <em>before any wider commitment.</em>
-            </h2>
-            <div class="why-list">
-              <div class="why-item">
-                <h4>Natural conversations</h4>
-                <p>
-                  Customers ask in the way they actually speak, and get
-                  human-like replies.
-                </p>
-              </div>
-              <div class="why-item">
-                <h4>Built for retail decisions</h4>
-                <p>
-                  Designed around discovery, comparison and the buying decision
-                </p>
-              </div>
-              <div class="why-item">
-                <h4>Grounded in your catalogue</h4>
-                <p>Answers come from your own product information</p>
-              </div>
-              <div class="why-item">
-                <h4>Sits alongside your current site</h4>
-                <p>
-                  No re-platform, no migration. Widget, sidebar or full-page.
-                </p>
-              </div>
-              <div class="why-item">
-                <h4>Low-risk evaluation</h4>
-                <p>One category, one demo, one conversation about fit.</p>
-              </div>
-            </div>
-          </div>
-          <figure class="why-figure">
-            <img
-              src="assets/img/vendio-screenshot.png"
-              alt="Vendio running as a shopping assistant on a retail catalogue"
-            />
-            <figcaption>
-              Vendio running alongside a live retail catalogue. Example
-              implementation.
-            </figcaption>
-          </figure>
-        </div>
 
-        <div class="wrap">
-          <div class="proof-bar">
-            <div class="proof-about">
-              <div class="proof-brand">VERVIO</div>
-              <p>
-                Vendio is built and run by Vervio, an Australian digital
-                engineering company with 20+ years' experience delivering
-                enterprise platforms across commerce, content, search and
-                customer experience. We bring that engineering depth to AI
-                retail, building Vendio to be secure, scalable and able to
-                evolve with the business.
-              </p>
-            </div>
-            <div class="proof-stats">
-              <div class="stat">
-                <span class="stat-num">500+</span
-                ><span class="stat-label">Enterprise sites</span>
-              </div>
-              <div class="stat">
-                <span class="stat-num">20+</span
-                ><span class="stat-label">Years</span>
-              </div>
-              <div class="stat">
-                <span class="stat-num">100%</span
-                ><span class="stat-label">Australian owned</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+</div>
+</section>
 
-      <!-- FAQ -->
-      <section class="faq">
-        <div class="wrap faq-grid">
-          <div class="faq-head">
-            <div class="eyebrow eyebrow-purple">FAQ</div>
-            <h2 class="section-title">Questions <em>answered.</em></h2>
-          </div>
-          <div class="faq-list">
-            <div class="faq-item">
-              <h3>Is Vendio a chatbot?</h3>
-              <p>
-                No. A chatbot matches keywords to canned answers. Vendio reasons
-                over your catalogue like your best in-store associate — guiding,
-                comparing and moving the shopper toward a decision.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>How does the demo work?</h3>
-              <p>
-                You pick one product category. We build a working demo on it and
-                walk through realistic shopper questions against your own range.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Does it work with our existing website?</h3>
-              <p>
-                Vendio sits alongside your current ecommerce experience. Exact
-                requirements are confirmed in the consultation.
-              </p>
-            </div>
-            <div class="faq-item">
-              <h3>Does it replace customer service?</h3>
-              <p>
-                No. It supports product discovery and buying decisions, and
-                complements rather than replaces your existing support tools.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Shopping journey: pre to post purchase -->
+<section id="journey" style="padding: 112px 0; background: #ffffff; border-top: 1px solid #E1E8ED">
+<div class="wrap">
+<div style="max-width: 820px; margin: 0 auto 64px; text-align: center">
+<p class="eyebrow" style="margin-bottom: 20px">The whole shopping journey</p>
+<h2 class="h2" style="margin-bottom: 20px">One agent, from first question <span class="serif">to after the sale.</span></h2>
+<p class="lede" style="max-width: 680px; margin: 0 auto">Vendio doesn't stop at search or support. The same agent guides shoppers through every stage, carrying their context from one step to the next. Here's how that feels for your shoppers.</p>
+</div>
 
-      <!-- final CTA + form -->
-      <section class="final-cta">
-        <div class="hero-glow hero-glow-dark" aria-hidden="true"></div>
-        <div class="wrap final-cta-grid">
-          <div class="final-copy">
-            <h2>
-              Every confident purchase starts with
-              <em>a better conversation.</em>
-            </h2>
-            <p>A 30-minute working session on your own product data.</p>
-          </div>
-          <div class="demo-form demo-form-dark" id="form">
-            <h3>Request your demo</h3>
-            <div id="demo-form-final">
-              <script
-                charset="utf-8"
-                type="text/javascript"
-                src="//js-ap1.hsforms.net/forms/embed/v2.js"
-              ></script>
-              <script>
-                hbspt.forms.create({
-                  portalId: "44976872",
-                  formId: "a48a48fa-2a6a-46e9-a806-ea153fd11d91",
-                  region: "ap1",
-                  cssClass: "hs-form-override",
-                  css: "",
-                  target: "#demo-form-final",
-                  onFormSubmitted: function () {
-                    if (typeof gtag !== "function") return;
+<div style="position: relative">
+<div class="gradline" style="position: absolute; left: 12%; right: 12%; top: 23px" aria-hidden="true"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; position: relative">
 
-                    gtag("event", "conversion", {
-                      send_to: "AW-18367841177/GSfVCPHs_tocEJmHvLZE",
-                      value: 1.0,
-                      currency: "AUD",
-                    });
-                  },
-                });
-              </script>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #e91e8f; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">01</div>
+<div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Discover</p>
+<h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 18px">Find the right products</h3>
+<div style="background: #F3F6F9; border-radius: 12px 12px 12px 4px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px">“I need a jacket for a rainy Melbourne winter.”</div>
+<p style="font-size: 14px; color: #56616B">Vendio works out what matters, then finds the right options, even without the right keywords.</p>
+</div>
+</div>
 
-    <script src="js/script.js"></script>
-    <script>
-      setTimeout(function () {
-        if (
-          document.visibilityState === 'visible' &&
-          typeof gtag === 'function'
-        ) {
-          gtag('event', 'vendio_engaged_5s', {
-            engagement_time_msec: 5000
-          });
-        }
-      }, 5000);
-    </script>
-  </body>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #a855f7; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">02</div>
+<div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Decide</p>
+<h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 18px">Choose with confidence</h3>
+<div style="background: #F3F6F9; border-radius: 12px 12px 12px 4px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px">“Which of these two is warmer?”</div>
+<p style="font-size: 14px; color: #56616B">Clear, side-by-side answers on fit, specs and policies, so shoppers choose with confidence.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #6A8CF4; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">03</div>
+<div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Buy</p>
+<h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 18px">Purchase inside the chat</h3>
+<div style="background: #F3F6F9; border-radius: 12px 12px 12px 4px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px">“I'll take the medium.”</div>
+<p style="font-size: 14px; color: #56616B">Size selected, added to cart and a matching accessory suggested, without leaving the chat.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #22d3ee; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">04</div>
+<div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">After the sale</p>
+<h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 18px">Support that brings them back</h3>
+<div style="background: #F3F6F9; border-radius: 12px 12px 12px 4px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px">“When will my order arrive?”</div>
+<p style="font-size: 14px; color: #56616B">Answers on delivery, returns and care keep shoppers coming back, when your order systems are connected.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="margin-top: 20px; background: #0D1422; color: #ffffff; border-radius: 18px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center">
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #7CC8FA; margin-bottom: 6px">You're in control of your data</p>
+<p style="font-size: 15px; color: #DCE3EA">You choose the sources Vendio draws on at every stage, so answers stay accurate and consistent from browse to aftercare.</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 13px; border: 1px solid #36435C; border-radius: 999px; padding: 7px 14px">Product catalogue</span>
+<span style="font-size: 13px; border: 1px solid #36435C; border-radius: 999px; padding: 7px 14px">Specs and buying guides</span>
+<span style="font-size: 13px; border: 1px solid #36435C; border-radius: 999px; padding: 7px 14px">Price and stock</span>
+<span style="font-size: 13px; border: 1px solid #36435C; border-radius: 999px; padding: 7px 14px">Policies and FAQs</span>
+<span style="font-size: 13px; border: 1px solid #36435C; border-radius: 999px; padding: 7px 14px">Orders, when connected</span>
+</div>
+</div>
+
+<div style="margin-top: 20px; background: #EEF6FD; border-radius: 22px; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 48px; align-items: center; position: relative; overflow: hidden">
+
+<div style="display: flex; flex-direction: column; gap: 28px; min-width: 0">
+<div>
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 10px">The learning loop</p>
+<p style="font-size: 32px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 12px">Every conversation makes <span class="serif">the next one better.</span></p>
+<p style="font-size: 15px; line-height: 1.6; color: #4A5560">See what shoppers ask, where they hesitate and what converts, then improve your product information, journeys and merchandising.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-left: 20px; border-left: 2px solid #C9DCEC">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500"><span style="width: 10px; height: 10px; border-radius: 50%; background: #e91e8f; flex: none"></span>Shoppers ask</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500"><span style="width: 10px; height: 10px; border-radius: 50%; background: #a855f7; flex: none"></span>Vendio learns</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500"><span style="width: 10px; height: 10px; border-radius: 50%; background: #6A8CF4; flex: none"></span>You improve</div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500"><span style="width: 10px; height: 10px; border-radius: 50%; background: #22d3ee; flex: none"></span>Better answers</div>
+</div>
+</div>
+
+<div style="background: #ffffff; border-radius: 18px; padding: 28px; box-shadow: 0 20px 50px rgba(13,20,34,.08); display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><span style="display: block; font-size: 17px; font-weight: 600">How Vendio learns from conversations</span><span style="display: block; font-size: 12px; color: #56616B; margin-top: 2px">The loop in action, step by step</span></div>
+<span style="font-size: 11px; color: #56616B; flex: none">Illustrative</span>
+</div>
+<div>
+<p style="margin-bottom: 10px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #56616B; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #e91e8f"></span>Shoppers ask · Top questions</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div><div style="font-size: 13px; margin-bottom: 4px">“under $1,000 with grinder”</div><div style="height: 7px; border-radius: 6px; background: #EDF1F4"><div style="width: 88%; height: 100%; border-radius: 6px; background: #1E9DF1"></div></div></div>
+<div><div style="font-size: 13px; margin-bottom: 4px">“good for standing all day”</div><div style="height: 7px; border-radius: 6px; background: #EDF1F4"><div style="width: 60%; height: 100%; border-radius: 6px; background: #a855f7"></div></div></div>
+</div>
+</div>
+<p style="font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #56616B; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #a855f7"></span>Vendio learns · Fit is the top hesitation</p>
+<p style="font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #56616B; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #6A8CF4"></span>You improve · Sizing guide added</p>
+<div style="background: #0D1422; color: #ffffff; border-radius: 12px; padding: 14px 16px; display: flex; gap: 10px; align-items: center">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; flex: none"></span>
+<div style="font-size: 13px"><b>Better answers.</b> Fit questions now answered with confidence.</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- What makes it agentic -->
+<section id="agentic" style="padding: 112px 0; background: #F5F7F9; border-top: 1px solid #E1E8ED">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; margin-bottom: 56px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 20px">Agentic AI, explained</p>
+<h2 class="h2">An agent that doesn't just answer. <span class="serif">It acts.</span></h2>
+</div>
+<p class="lede" style="flex: 1 1 380px; min-width: 0">Chatbots wait for a question and reply from a script. Vendio is an AI agent: it understands what a shopper is trying to achieve, reasons across your catalogue and takes the next step for them, all inside the conversation.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: stretch">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid #D3DCE3"><span style="font-size: 36px; font-weight: 200; letter-spacing: -.04em; line-height: 1; color: #0A6AAE; min-width: 48px">01</span><div><h3 style="font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 6px">Understands intent</h3><p style="font-size: 15px; color: #56616B">Picks up budget, use case, preferences and who it's for, even when shoppers don't know the product name.</p></div></div>
+<div style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid #D3DCE3"><span style="font-size: 36px; font-weight: 200; letter-spacing: -.04em; line-height: 1; color: #0A6AAE; min-width: 48px">02</span><div><h3 style="font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 6px">Reasons over your catalogue</h3><p style="font-size: 15px; color: #56616B">Weighs specs, price, stock and fit the way your best in-store salesperson would, rather than matching keywords.</p></div></div>
+<div style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid #D3DCE3"><span style="font-size: 36px; font-weight: 200; letter-spacing: -.04em; line-height: 1; color: #0A6AAE; min-width: 48px">03</span><div><h3 style="font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 6px">Takes action</h3><p style="font-size: 15px; color: #56616B">Shows product cards, builds side-by-side comparisons, suggests the right accessories and adds to cart, without sending shoppers away.</p></div></div>
+<div style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid #D3DCE3; border-bottom: 1px solid #D3DCE3"><span style="font-size: 36px; font-weight: 200; letter-spacing: -.04em; line-height: 1; color: #0A6AAE; min-width: 48px">04</span><div><h3 style="font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 6px">Remembers context</h3><p style="font-size: 15px; color: #56616B">Carries what the shopper has said through the whole conversation, so every recommendation gets sharper.</p></div></div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #0D1422; color: #ffffff; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
+<div class="gradline" style="position: absolute; top: 0; left: 0; right: 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #7CC8FA">Inside one conversation</span><span style="font-size: 11px; color: #8D9AA8">Illustrative</span></div>
+<div style="align-self: flex-end; max-width: 86%; background: #ffffff; color: #0F1419; font-size: 14px; padding: 12px 16px; border-radius: 16px 16px 4px 16px">A coffee machine with a grinder, under $1,000</div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #7CC8FA; min-width: 92px; padding-top: 2px">UNDERSTAND</span><span style="font-size: 14px; color: #DCE3EA">Budget up to $1,000 · Must have a built-in grinder · For home use</span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #C79BF7; min-width: 92px; padding-top: 2px">REASON</span><span style="font-size: 14px; color: #DCE3EA">Checks specs, price and live stock · Narrows to 3 strong matches</span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #F58BC4; min-width: 92px; padding-top: 2px">ASK</span><span style="font-size: 14px; color: #DCE3EA">“Do you mostly drink milk-based coffees?”</span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #6BE3C2; min-width: 92px; padding-top: 2px">ACT</span><span style="font-size: 14px; color: #DCE3EA">Shows a comparison · Suggests a milk jug · Adds the chosen machine to cart</span></div>
+<div style="margin-top: auto; background: #141F33; border: 1px solid #26324A; border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 10px; background: #26324A; flex: none"></div>
+<div style="flex: 1; min-width: 0"><div style="font-size: 13px; font-weight: 600">Espresso machine with grinder</div><div style="font-size: 12px; color: #A9B6C2">In stock · Added to cart</div></div>
+<svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#6BE3C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Experience -->
+<section id="experience" style="padding: 112px 0">
+<div class="wrap">
+<div style="max-width: 820px; margin: 0 auto 56px; text-align: center">
+<p class="eyebrow" style="margin-bottom: 20px">Experience Vendio</p>
+<h2 class="h2" style="margin-bottom: 20px">See how <span class="serif">it works.</span></h2>
+<p class="lede" style="max-width: 640px; margin: 0 auto">Explore how conversational guidance can help shoppers discover products, understand differences and make informed buying choices.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; border: 1px solid #E1E8ED; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px rgba(13,20,34,.06)">
+<div style="flex: 1 1 300px; min-width: 0; background: #F5F7F9; padding: 32px" role="tablist" aria-label="Shopping scenarios">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #56616B; margin-bottom: 18px">Choose a scenario</p>
+<button type="button" role="tab" class="sc-tab" data-scenario="discover" aria-selected="false"><span style="display: block; font-size: 15px; font-weight: 600">Find a product</span><span style="display: block; font-size: 13px; color: #56616B; margin-top: 3px">Turn a need into the right match</span></button>
+<button type="button" role="tab" class="sc-tab" data-scenario="compare" aria-selected="false"><span style="display: block; font-size: 15px; font-weight: 600">Compare options</span><span style="display: block; font-size: 13px; color: #56616B; margin-top: 3px">Explain differences in plain language</span></button>
+<button type="button" role="tab" class="sc-tab" data-scenario="gift" aria-selected="false"><span style="display: block; font-size: 15px; font-weight: 600">Find a gift</span><span style="display: block; font-size: 13px; color: #56616B; margin-top: 3px">From an idea to a recommendation</span></button>
+
+</div>
+<div role="tabpanel" aria-live="polite" style="flex: 999 1 520px; min-width: 0; padding: 40px; background: #ffffff; display: flex; flex-direction: column; gap: 18px; min-height: 420px">
+<p style="font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #56616B">Illustrative conversation</p>
+<h3 style="font-size: 24px; font-weight: 500; letter-spacing: -.02em"><span id="demo-title"></span></h3>
+<div style="align-self: flex-end; max-width: 78%; background: #0F1419; color: #ffffff; font-size: 15px; line-height: 1.55; padding: 14px 18px; border-radius: 18px 18px 4px 18px"><span id="demo-question"></span></div>
+<div style="align-self: flex-start; max-width: 88%; background: #F3F6F9; font-size: 15px; line-height: 1.6; padding: 16px 20px; border-radius: 18px 18px 18px 4px"><span id="demo-answer"></span></div>
+<p style="font-size: 13px; font-weight: 600; color: #0A6AAE">Source: <span id="demo-source"></span></p>
+<span style="align-self: flex-start; font-size: 13px; font-weight: 600; border: 1px solid #C5D0D8; border-radius: 999px; padding: 9px 16px"><span id="demo-next"></span></span>
+<p style="font-size: 12px; color: #56616B; margin-top: auto">Illustrative experience, not a live AI integration. Final behaviour depends on the organisation's connected data and configuration.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Q&A -->
+<section id="faq" style="padding: 112px 0; border-top: 1px solid #E1E8ED">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 20px">Q&amp;A</p>
+<h2 class="h2">Your questions <span class="serif">answered.</span></h2>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #D3DCE3">
+<details class="faq" open><summary>How is Vendio Commerce different from a chatbot?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">Unlike traditional chatbots that primarily answer questions, Vendio Commerce engages shoppers in natural, two-way conversations. It helps them discover products, compare options, get personalised recommendations and take the next steps towards a purchase.</p></details>
+<details class="faq"><summary>Does it replace our website or search?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">No. Vendio is designed to work alongside your existing online store. Depending on the implementation, it can complement your search and product discovery experiences.</p></details>
+<details class="faq"><summary>Can it work with Shopify?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">Vendio has a Shopify integration path. The exact data and features available depend on your store setup and the agreed implementation scope.</p></details>
+<details class="faq"><summary>Where do product answers come from?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">Vendio draws on your approved product catalogue, specifications, policies and connected information sources to provide relevant, accurate answers. The quality of these responses depends on the accuracy of your data and how Vendio is configured.</p></details>
+<details class="faq"><summary>Can Vendio add products to cart?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">Add-to-cart is a supported commerce capability where the store integration and configuration allow it.</p></details>
+<details class="faq"><summary>Is our data used to train AI models?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">No. Your catalogue, conversations and shoppers’ inputs are never used to train third-party foundation models or shared across customers.</p></details>
+<details class="faq"><summary>How do we measure success?<span aria-hidden="true" class="faq-sign"></span></summary><p style="font-size: 16px; line-height: 1.7; color: #4A5560; padding: 0 56px 28px 0">Vendio’s performance can be measured through product discovery, shopper engagement, add-to-cart rates, assisted conversions and changes in customer support enquiries. We’ll work with you to identify the most relevant measures for your business and how best to track them.</p></details>
+
+</div>
+</div>
+</section>
+
+<!-- CTA panel -->
+<section style="padding: 0 0 112px">
+<div class="wrap">
+<div style="background: #EEF6FD; border-radius: 28px; padding: 64px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; position: relative; overflow: hidden">
+<div class="gradline" style="position: absolute; top: 0; left: 0; right: 0"></div>
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 18px">Put Vendio to work</p>
+<h2 class="h2" style="margin-bottom: 18px">Give every shopper <span class="serif">a better way to buy.</span></h2>
+<p class="lede" style="max-width: 600px">Discover how Vendio could work with your product catalogue to guide shoppers and help turn more conversations into sales.</p>
+</div>
+<a class="btn btn-dark" href="#book-demo">Book your personalised demo</a>
+</div>
+</div>
+</section>
+
+<!-- Let's talk -->
+<section id="book-demo" style="padding: 112px 0; background: #F5F7F9">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 20px">Let's talk</p>
+<h2 class="h2" style="margin-bottom: 24px">Discover what Vendio could do <span class="serif">for your business.</span></h2>
+<p class="lede" style="margin-bottom: 32px">Tell us what you're looking to achieve. We'll show you how Vendio could work with your products, explore relevant use cases and discuss what's involved in getting started.</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#0A6AAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Personalised demonstration</div>
+<div style="display: flex; gap: 12px; align-items: center; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#0A6AAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Relevant use cases</div>
+<div style="display: flex; gap: 12px; align-items: center; font-size: 16px; font-weight: 500"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#0A6AAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Clear next steps</div>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; background: #ffffff; border: 1px solid #E1E8ED; border-radius: 22px; padding: 36px">
+<h3 style="font-size: 22px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 24px">Request a personalised demo</h3>
+<div id="demo-form-final">
+<script charset="utf-8" type="text/javascript" src="//js-ap1.hsforms.net/forms/embed/v2.js"></script>
+<script>
+hbspt.forms.create({
+  portalId: "44976872",
+  formId: "a48a48fa-2a6a-46e9-a806-ea153fd11d91",
+  region: "ap1",
+  target: "#demo-form-final",
+  onFormSubmitted: function () {
+    if (typeof gtag !== "function") return;
+    gtag("event", "conversion", { send_to: "AW-18367841177/GSfVCPHs_tocEJmHvLZE", value: 1.0, currency: "AUD" });
+  },
+});
+</script>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script>
+(function(){
+  var data = {
+      discover: { label: 'Find a product', hint: 'Turn a need into the right match', title: 'Help shoppers find the right product', question: 'I need running shoes for everyday training, but I’m not sure which ones.', answer: 'I can help. Are you mostly running on roads or trails? And is comfort or speed more important to you? Based on your answers, I can narrow down options from the store’s catalogue.', source: 'Catalogue-powered recommendations', next: 'Explore matched products →' },
+      compare: { label: 'Compare options', hint: 'Explain differences in plain language', title: 'Explain the difference', question: 'What’s the difference between these two coffee machines?', answer: 'One prioritises simple, one-touch drinks; the other gives you more control over brewing. I can compare the features that matter to you and explain which is likely to fit your routine.', source: 'Product specifications and comparisons', next: 'Compare product details →' },
+      gift: { label: 'Find a gift', hint: 'From an idea to a recommendation', title: 'Turn an idea into a recommendation', question: 'I need a gift for someone who loves cooking. My budget is $150.', answer: 'Great. I can suggest suitable options in your budget. Do they enjoy baking, coffee, or everyday cooking? I’ll use your answer to find relevant products.', source: 'Product catalogue and approved content', next: 'See gift recommendations →' }
+    };
+  var tabs=[].slice.call(document.querySelectorAll('.sc-tab'));
+  function pick(id){var d=data[id];tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.scenario===id));});
+    ['title','question','answer','source','next'].forEach(function(k){document.getElementById('demo-'+k).textContent=d[k];});}
+  tabs.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.scenario);});});
+  pick('discover');
+})();
+</script>
+<script>
+setTimeout(function(){if(document.visibilityState==='visible'&&typeof gtag==='function'){gtag('event','vendio_engaged_5s',{engagement_time_msec:5000});}},5000);
+</script>
+</body>
 </html>
