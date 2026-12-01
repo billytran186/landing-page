@@ -5677,5 +5677,16 @@ hbspt.forms.create({
 <script>
 setTimeout(function(){if(document.visibilityState==='visible'&&typeof gtag==='function'){gtag('event','vendio_engaged_5s',{engagement_time_msec:5000});}},5000);
 </script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href="#book-demo"]');
+  if(!a)return;
+  var root=a.getRootNode();
+  var t=(root.getElementById?root.getElementById('book-demo'):null)||document.getElementById('book-demo');
+  if(!t)return;
+  e.preventDefault();
+  t.scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
 </body>
 </html>
