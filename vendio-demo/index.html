@@ -5690,5 +5690,47 @@ document.addEventListener('click',function(e){
   t.scrollIntoView({behavior:'smooth',block:'start'});
 });
 </script>
+<script>
+(function(){
+  var cars=document.querySelectorAll('.fcar');
+  Array.prototype.forEach.call(cars,function(car){
+    var wrap=car.nextElementSibling;
+    if(!wrap)return;
+    var spans=wrap.querySelectorAll('span');
+    var cards=car.querySelectorAll('.fcard');
+    if(!spans.length||spans.length!==cards.length)return;
+    wrap.removeAttribute('aria-hidden');
+    wrap.setAttribute('role','group');
+    wrap.setAttribute('aria-label','Choose a capability');
+    var dots=[];
+    Array.prototype.forEach.call(spans,function(sp,idx){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Show capability '+(idx+1)+' of '+cards.length);
+      b.style.cssText='background:none;border:0;margin:0;padding:12px 3px;cursor:pointer;display:flex;align-items:center';
+      sp.style.transition='width .2s, background .2s';
+      sp.parentNode.insertBefore(b,sp);
+      b.appendChild(sp);
+      b.addEventListener('click',function(){
+        var cr=car.getBoundingClientRect(),r=cards[idx].getBoundingClientRect();
+        var pad=parseFloat(getComputedStyle(car).paddingLeft)||0;
+        car.scrollTo({left:car.scrollLeft+(r.left-cr.left)-pad,behavior:'smooth'});
+      });
+      dots.push(sp);
+    });
+    wrap.style.gap='0';
+    function update(){
+      var cr=car.getBoundingClientRect(),best=0,bd=1e9;
+      if(car.scrollLeft+car.clientWidth>=car.scrollWidth-2){best=cards.length-1;}
+      else{Array.prototype.forEach.call(cards,function(c,k){var d=Math.abs(c.getBoundingClientRect().left-cr.left-(parseFloat(getComputedStyle(car).paddingLeft)||0));if(d<bd){bd=d;best=k;}});}
+      dots.forEach(function(d,k){var on=k===best;d.style.width=on?'18px':'6px';d.style.background=on?'#0F1419':'#C5D0D8';});
+    }
+    var tm=0;
+    car.addEventListener('scroll',function(){update();clearTimeout(tm);tm=setTimeout(update,120);},{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  });
+})();
+</script>
 </body>
 </html>
