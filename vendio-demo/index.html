@@ -5679,7 +5679,9 @@ setTimeout(function(){if(document.visibilityState==='visible'&&typeof gtag==='fu
 </script>
 <script>
 document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href="#book-demo"]');
+  var path=e.composedPath?e.composedPath():[e.target];
+  var a=null;
+  for(var i=0;i<path.length;i++){var n=path[i];if(n&&n.getAttribute&&n.tagName==='A'&&n.getAttribute('href')==='#book-demo'){a=n;break;}}
   if(!a)return;
   var root=a.getRootNode();
   var t=(root.getElementById?root.getElementById('book-demo'):null)||document.getElementById('book-demo');
