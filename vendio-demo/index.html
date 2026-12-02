@@ -23,6 +23,7 @@ a{color:#0A6AAE}a:hover{color:#0F1419}
 .lede{font-size:18px;line-height:1.7;color:#4A5560}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;white-space:nowrap}
 .btn-dark{background:#0F1419;color:#ffffff}.btn-dark:hover{background:#22303C;color:#ffffff}
+.btn-cta{min-height:60px;padding:0 40px;font-size:18px;background:#0F1419;border-color:#2A3540;box-shadow:0 10px 28px rgba(15,20,25,.25);transition:transform .15s,box-shadow .15s,background .15s}.btn-cta:hover{background:#000;transform:translateY(-2px);box-shadow:0 14px 34px rgba(15,20,25,.35)}.btn-cta span{background:linear-gradient(100deg,#e91e8f 0%,#a855f7 50%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .btn-ghost{background:transparent;color:#0F1419;border-color:#B9C5CF}.btn-ghost:hover{border-color:#0F1419;color:#0F1419}
 .btn-light{background:#ffffff;color:#0F1419}.btn-light:hover{background:#E8F3FC;color:#0F1419}
 .tlink{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;color:#0F1419;display:inline-flex;gap:12px;align-items:center;min-height:44px}
@@ -203,6 +204,9 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 .vdm-end-actions { display: flex; gap: 12px; margin-top: 10px; }
 .vdm-end-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #e91e8f, #a855f7, #22d3ee); transform-origin: left; transform: scaleX(0); }
 .vdm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 999px; font-size: 17px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; line-height: 1; }
+.vdm-btn-cta { min-height: 60px; padding: 0 40px; font-size: 18px; background: #0F1419; border-color: #2A3540; }
+.vdm-btn-cta:hover { background: #000; }
+.vdm-btn-cta span { background: linear-gradient(100deg,#e91e8f 0%,#a855f7 50%,#22d3ee 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .vdm-btn-light { background: #fff; color: #0F1419; }
 .vdm-btn-light:hover { background: #E8F3FC; color: #0F1419; }
 .vdm-btn-ghost { background: transparent; color: #fff; border-color: #4A5868; }
@@ -4679,7 +4683,7 @@ var STAGE = `
     <img src="${asset("vendio-logo-white.png")}" alt="Vendio">
     <h3>AI shopping assistant <span class="serif gradtext">for online retail</span></h3>
     <div class="vdm-end-actions">
-      <a class="vdm-btn vdm-btn-light" href="#book-demo">Book a demo</a>
+      <a class="vdm-btn vdm-btn-cta" href="#book-demo"><span>Book a demo</span></a>
       <button type="button" class="vdm-btn vdm-btn-ghost" data-vendio-demo-replay>Replay</button>
     </div>
   </div></div>
@@ -5379,7 +5383,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p style="font-size: clamp(22px,2.2vw,28px); font-weight: 500; letter-spacing: -.02em; line-height: 1.3; margin-bottom: 24px; color: #22303C">Turn easier shopping into more sales.</p>
 <p class="lede" style="max-width: 520px">Meet Vendio Commerce. Through natural, two-way conversations, it helps shoppers discover the right products, compare options and buy with confidence, without leaving your store.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
-<a class="btn btn-dark" href="#book-demo">Book a demo</a>
+<a class="btn btn-cta" href="#book-demo"><span>Book a demo</span></a>
 </div>
 
 </div>
@@ -5446,7 +5450,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 </div>
-</section><section id="agentic" class="r-sec" style="padding: 112px 0; background: #F5F7F9">
+</section>
+
+<!-- CTA panel -->
+<section class="r-secb" style="padding: 0 0 112px">
+<div class="wrap">
+<div class="r-cta" style="background: #EEF6FD; border-radius: 28px; padding: 64px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; position: relative; overflow: hidden">
+<div class="gradline" style="position: absolute; top: 0; left: 0; right: 0"></div>
+<div style="flex: 1 1 520px; min-width: 0">
+<p class="eyebrow" style="margin-bottom: 18px">Put Vendio to work</p>
+<h2 class="h2" style="margin-bottom: 18px">Give every shopper <span class="serif gradtext" style="padding-right: 4px">a better way to buy.</span></h2>
+<p class="lede" style="max-width: 600px">Discover how Vendio can work with your product catalogue to guide shoppers and help turn more conversations into sales.</p>
+</div>
+<a class="btn btn-cta" href="#book-demo"><span>Book your demo</span></a>
+</div>
+</div>
+</section>
+
+<section id="agentic" class="r-sec" style="padding: 112px 0; background: #F5F7F9">
 <div class="wrap">
 <div class="r-shead" style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; margin-bottom: 56px">
 <div style="flex: 1 1 520px; min-width: 0">
@@ -5607,20 +5628,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Q&A (hidden; switch on with the showFaq tweak) -->
 
 
-<!-- CTA panel -->
-<section class="r-secb" style="padding: 0 0 112px">
-<div class="wrap">
-<div class="r-cta" style="background: #EEF6FD; border-radius: 28px; padding: 64px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; position: relative; overflow: hidden">
-<div class="gradline" style="position: absolute; top: 0; left: 0; right: 0"></div>
-<div style="flex: 1 1 520px; min-width: 0">
-<p class="eyebrow" style="margin-bottom: 18px">Put Vendio to work</p>
-<h2 class="h2" style="margin-bottom: 18px">Give every shopper <span class="serif gradtext" style="padding-right: 4px">a better way to buy.</span></h2>
-<p class="lede" style="max-width: 600px">Discover how Vendio can work with your product catalogue to guide shoppers and help turn more conversations into sales.</p>
-</div>
-<a class="btn btn-dark" href="#book-demo">Book your demo</a>
-</div>
-</div>
-</section>
+
 
 <!-- Let's talk -->
 <section id="book-demo" class="r-sec" style="padding: 112px 0; background: #F5F7F9">
