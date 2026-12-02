@@ -128,7 +128,7 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 
 /* ---------- Shared ---------- */
 .vdm-scene { position: absolute; display: block; }
-.vdm-phone-layer { position: absolute !important; inset: 0; }
+.vdm-screen-fill { position: absolute; inset: 0; } /* a drawer or camera against a phone screen's edges */
 
 /* Abstract store mockups: block elements, no site screenshot. Real product photography in tiles. */
 .vdm-store { position: relative; height: 100%; overflow: hidden; background: #fff; color: #111; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
@@ -151,9 +151,11 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 .vdm-store--desktop .vdm-store-hero { margin: 16px 24px 0; height: 150px; padding: 24px; }
 .vdm-store--desktop .vdm-store-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 18px 24px; }
 
-/* The entry panel sits over the lower part of the store page, as the product's panel does. */
-.vdm-ask-holder { position: absolute; left: 10px; right: 10px; top: 236px; z-index: 4; }
-.vdm-ask-holder vio-demo-ask-panel { display: block; border-radius: 14px; box-shadow: 0 12px 32px rgba(0, 0, 0, .18); }
+/* The entry panel inline in the store page, below its hero block, as the product places it on a product page. */
+.vdm-store-ask { display: block; margin: 12px 14px 0; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+/* Before the tap, the rest of the page blurs down behind the panel. */
+.vdm-store > :not(.vdm-store-ask) { transition: filter .5s ease, opacity .5s ease; }
+.vdm-store--dimmed > :not(.vdm-store-ask) { filter: blur(5px); opacity: .5; }
 
 /* The host store's checkout page, swapped in at the handover. */
 .vdm-checkout { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; background: linear-gradient(#f3f4f6, #fff 70%); font-family: Inter, system-ui, sans-serif; color: #111; }
@@ -162,22 +164,24 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 
 /* ---------- Main film: a fluid composition that fills its mount at real size (no scaling) ---------- */
 /* The mount is the whole video block: frame, background and control. Its height is the stage's height: taller on wide screens for more room. */
-[data-vendio-demo="film"] { position: relative; width: 100%; height: clamp(680px, 52vw, 800px); border-radius: 24px; overflow: hidden; background: #0D1422; }
-@media (max-width: 1100px) { [data-vendio-demo="film"] { height: 720px; } }
-@media (max-width: 640px) { [data-vendio-demo="film"] { border-radius: 18px; } }
+/* Tall enough for a whole phone beside the title column; the narrow stage is the title band plus its phone. */
+[data-vendio-demo="film"] { position: relative; width: 100%; height: clamp(800px, 60vw, 880px); border-radius: 24px; overflow: hidden; background: #0D1422; }
+@media (max-width: 1100px) { [data-vendio-demo="film"] { height: 840px; } }
+@media (max-width: 640px) { [data-vendio-demo="film"] { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0; } } /* phones: full bleed, square corners */
+[data-vendio-demo="film"][data-vendio-film-layout="narrow"] { height: calc(76px + min(var(--vdm-vw, 100vw) + 20px, 450px) * 760 / 410); } /* the title band plus the phone (see .vdm-film-phone) */
 /* On wide screens the film bleeds out of the page's 1200px column: up to 100px beyond it on each side (1400px), never closer than 10px to the viewport edges, corners kept. */
 @media (min-width: 1201px) { [data-vendio-demo="film"] { width: min(calc(100vw - 20px), 1400px); margin-left: calc(50% - min(calc(100vw - 20px), 1400px) / 2); } }
 /* The Pause/Play/Replay control the host adds when the page supplies none; its label is the `data-label` attribute. */
 .vdm-film-control { position: absolute; right: 14px; top: 14px; z-index: 5; border: 0; border-radius: 999px; background: rgba(255,255,255,.92); color: #0F1419; font: 600 13px/1 Inter, system-ui, sans-serif; padding: 10px 16px; cursor: pointer; min-height: 36px; }
 .vdm-film-control:hover { background: #fff; }
 [data-vendio-demo-control]::before { content: attr(data-label); }
-.vdm-film { position: absolute; inset: 0; background: #0D1422; color: #fff; font-family: Inter, system-ui, sans-serif; line-height: 1.5; overflow: hidden; }
+.vdm-film { --vdm-colw: clamp(400px, 38%, 560px); position: absolute; inset: 0; background: #0D1422; color: #fff; font-family: Inter, system-ui, sans-serif; line-height: 1.5; overflow: hidden; }
 .vdm-film *, .vdm-film *::before, .vdm-film *::after { box-sizing: border-box; }
 .vdm-film p, .vdm-film h3 { margin: 0; }
 .vdm-ch { position: absolute; inset: 0; opacity: 0; }
 .vdm-fade { opacity: 0; }
 /* The bottom caption sits under the editorial column, so the action beside it can run the stage's full height. */
-.vdm-cap { position: absolute; left: calc(48px + var(--vdm-ox, 0px)); width: 360px; bottom: 44px; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em; font-size: 28px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; text-align: left; opacity: 0; }
+.vdm-cap { position: absolute; left: max(48px, calc((100% - 1600px) / 2 + 48px)); width: 360px; bottom: 44px; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em; font-size: 28px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; text-align: left; opacity: 0; }
 /* The top caption spans the stage. */
 .vdm-cap--top { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 92px; align-items: center; justify-content: center; flex-wrap: nowrap; gap: .25em; font-size: 38px; letter-spacing: -.035em; line-height: 1.1; text-align: center; padding: 10px 48px 0; }
 .vdm-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: 14px; padding: 32px; opacity: .08; }
@@ -185,23 +189,26 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 /* The hook's product grid: four rows of dimmed Brando photography, taller than the stage so it can pan slowly. */
 .vdm-grid--products { inset: -40px 32px auto; height: calc(100% + 240px); grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: 16px; padding: 0; opacity: .22; filter: saturate(.7); }
 .vdm-grid--products img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-.vdm-hook { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 50px; font-weight: 300; letter-spacing: -.04em; line-height: 1.15; padding: 0 80px; }
+/* Title sizes: `--vdm-h-*` are set by the film from the longest line of each title (see fitTitles in film.js); the fallbacks only show before the first fit. */
+.vdm-hook { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: var(--vdm-h-hook, 50px); white-space: nowrap; font-weight: 300; letter-spacing: -.04em; line-height: 1.15; padding: 0 80px; }
 .vdm-title { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 80px; }
-.vdm-title .vdm-kicker { margin-bottom: 18px; }
-.vdm-title h3 { font-size: 44px; font-weight: 300; letter-spacing: -.04em; line-height: 1.12; }
-.vdm-title .vdm-sub { font-size: 18px; color: #B8C4D0; margin-top: 18px; }
+.vdm-title .vdm-kicker { margin-bottom: 18px; font-size: clamp(11px, calc(var(--vdm-h-title, 44px) * .3), 16px); }
+.vdm-title h3 { font-size: var(--vdm-h-title, 44px); white-space: nowrap; font-weight: 300; letter-spacing: -.04em; line-height: 1.12; }
+.vdm-title .vdm-sub { font-size: clamp(16px, calc(var(--vdm-h-title, 44px) * .42), 24px); color: #B8C4D0; margin-top: 18px; }
 .vdm-kicker { font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #7CC8FA; }
-/* `--vdm-ox` is the composition's left offset inside a bleeding stage (set by the film from its measured width). */
-.vdm-col { position: absolute; left: calc(48px + var(--vdm-ox, 0px)); top: 24px; bottom: 150px; width: 360px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.vdm-col h3 { font-size: 34px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
-.vdm-col p { font-size: 15px; color: #B8C4D0; line-height: 1.55; }
-.vdm-col .vdm-kicker { letter-spacing: .28em; }
-/* Every scene fills the stage; the film places members from regions measured at run time (`filmRegions` in layout.js). */
-.vdm-scene-full, .vdm-scene-right-tall, .vdm-scene-agent, .vdm-scene-camera { inset: 0; }
+/* The rolling section title: a fixed column on the left, vertically centred; the composition is centred once the stage is wider than 1600px. */
+.vdm-col { position: absolute; left: max(48px, calc((100% - 1600px) / 2 + 48px)); top: 24px; bottom: 24px; width: var(--vdm-colw); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+/* The phone. Wide: a 393px screen in its 10px bezel, as tall as the stage less the margins, centred between the title column and the right inset. Narrow: the screen as wide as the stage with the bezels just off the edges (capped for tablets), 760px tall at a phone's width. */
+.vdm-film-phone { position: absolute; top: 24px; bottom: 24px; height: auto; width: 413px; left: round(down, calc((100% - min(100%, 1600px)) / 2 + 88px + var(--vdm-colw) + (min(100%, 1600px) - 549px - var(--vdm-colw)) / 2), 1px); } /* centred between the column and the right inset, on a whole pixel so its layers don't land on half pixels */
+.vdm-film--narrow .vdm-film-phone { top: 76px; bottom: auto; width: min(calc(100% + 20px), 450px); height: auto; aspect-ratio: 410 / 760; left: round(down, calc(50% - min(calc(100% + 20px), 450px) / 2), 1px); right: auto; }
+.vdm-col h3 { font-size: var(--vdm-h-col, 34px); white-space: nowrap; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.vdm-col p { font-size: clamp(15px, calc(var(--vdm-h-col, 34px) * .44), 20px); color: #B8C4D0; line-height: 1.55; }
+.vdm-col .vdm-kicker { letter-spacing: .28em; font-size: clamp(11px, calc(var(--vdm-h-col, 34px) * .34), 16px); }
+/* Every scene in the film fills the stage; the film places members from regions measured at run time (layout.js). */
 .vdm-end { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
 .vdm-end-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .vdm-end img { height: 150px; width: auto; display: block; }
-.vdm-end h3 { font-size: 42px; font-weight: 300; letter-spacing: -.03em; color: #DCE3EA; }
+.vdm-end h3 { font-size: var(--vdm-h-end, 42px); white-space: nowrap; font-weight: 300; letter-spacing: -.03em; color: #DCE3EA; }
 .vdm-end-actions { display: flex; gap: 12px; margin-top: 10px; }
 .vdm-end-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #e91e8f, #a855f7, #22d3ee); transform-origin: left; transform: scaleX(0); }
 .vdm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 999px; font-size: 17px; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; line-height: 1; }
@@ -214,11 +221,11 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 .vdm-btn-ghost:hover { border-color: #fff; color: #fff; }
 
 /* The narrow layout (under 640px): the column text or top caption above, the action full width; bottom captions and the column's body text are dropped. */
-.vdm-film--narrow .vdm-hook { font-size: 30px; line-height: 1.2; padding: 0 28px; }
+.vdm-film--narrow .vdm-hook { font-size: 30px; white-space: normal; line-height: 1.2; padding: 0 28px; }
 .vdm-film--narrow .vdm-grid--products { grid-template-columns: repeat(3, 1fr); inset: -30px 16px auto; height: calc(100% + 200px); gap: 10px; }
 .vdm-film--narrow .vdm-title { padding: 0 24px; }
-.vdm-film--narrow .vdm-title h3 { font-size: 28px; }
-.vdm-film--narrow .vdm-title .vdm-kicker { margin-bottom: 12px; }
+.vdm-film--narrow .vdm-title h3 { font-size: 28px; white-space: normal; }
+.vdm-film--narrow .vdm-title .vdm-kicker { margin-bottom: 12px; font-size: 11px; }
 .vdm-film--narrow .vdm-title .vdm-sub { font-size: 14px; margin-top: 12px; }
 .vdm-film--narrow .vdm-cap { display: none; }
 /* Stacked: the caption and the column heading are single lines, centred in short bands, so they take little of the height. */
@@ -226,13 +233,13 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 /* The control shrinks on the stacked layout and sits beside the kicker line, clear of the titles. */
 [data-vendio-demo="film"][data-vendio-film-layout="narrow"] .vdm-film-control { top: 10px; right: 10px; font-size: 10px; padding: 6px 8px; min-height: 0; }
 .vdm-film--narrow .vdm-ch-checkout .vdm-cap--top { display: none; }
-.vdm-film--narrow .vdm-col { left: 16px; right: 16px; top: 12px; bottom: auto; width: auto; height: 76px; justify-content: flex-start; gap: 6px; }
-.vdm-film--narrow .vdm-col .vdm-kicker { line-height: 24px; padding-right: 62px; }
-.vdm-film--narrow .vdm-col h3 { font-size: clamp(16px, 4.8vw, 24px); line-height: 1.2; white-space: nowrap; }
+.vdm-film--narrow .vdm-col { left: 16px; right: 16px; top: 12px; bottom: auto; width: auto; height: auto; justify-content: flex-start; gap: 6px; }
+.vdm-film--narrow .vdm-col .vdm-kicker { line-height: 24px; padding-right: 62px; font-size: 11px; }
+.vdm-film--narrow .vdm-col h3 { line-height: 1.2; }
 .vdm-film--narrow .vdm-col h3 br { display: none; }
 .vdm-film--narrow .vdm-col p:not(.vdm-kicker) { display: none; } /* the body text goes; the kicker stays */
 .vdm-film--narrow .vdm-end img { height: 90px; }
-.vdm-film--narrow .vdm-end h3 { font-size: 26px; padding: 0 24px; }
+.vdm-film--narrow .vdm-end h3 { font-size: 26px; white-space: normal; padding: 0 24px; }
 .vdm-film--narrow .vdm-end-inner { gap: 16px; }
 
 /* ---------- Hero ---------- */
@@ -253,9 +260,8 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 .vdm-ag-label { font-size: 11px; font-weight: 600; letter-spacing: .2em; min-width: 92px; padding-top: 2px; }
 .vdm-ag-text { font-size: 14px; color: #DCE3EA; line-height: 1.5; }
 /* The four labelled explanations narrate from above, in the design's own styling; space is reserved for all four so the conversation below never shifts. */
-.vdm-ag-steps { display: grid; grid-template-rows: repeat(4, minmax(44px, auto)); gap: 12px; min-height: 212px; }
 /* The representative conversation, anchored in the remaining space: a light box holding a bare Conversation. */
-.vdm-ag-convo { position: relative; height: 372px; background: #F7F8F8; border-radius: 14px; overflow: hidden; opacity: 0; }
+.vdm-ag-convo { position: relative; flex: 1 1 auto; min-height: 372px; background: #F7F8F8; border-radius: 14px; overflow: hidden; opacity: 0; }
 .vdm-ag-convo > vio-demo-conversation { display: block; height: 100%; }
 .vdm-ag-convo .vdm-ag-toast { position: absolute; left: 50%; top: 10px; translate: -50% 0; width: min(100% - 24px, 24rem); z-index: 5; }
 
@@ -270,7 +276,6 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
    conversation's clipping reads as its frame. */
 .vdm-excerpt-wrap { width: min(100%, 520px); height: 100%; margin: 0 auto; background: #F7F8F8; border: 1px solid #E1E8ED; border-radius: 18px; overflow: hidden; }
 .vdm-excerpt-wrap > vio-demo-conversation { display: block; height: 100%; }
-
 
 /* HubSpot form */
 .hs-form-override{font-family:Inter,system-ui,sans-serif;color:#0F1419;width:100%}
@@ -295,6 +300,7 @@ body { --font-vendio-sans: Inter, system-ui, sans-serif; }
 .hs-form-override .hs-submit{margin-top:8px}
 .hs-form-override .submitted-message{font-size:15px;font-weight:600;color:#1F7A55}
 @media (max-width:560px){.hs-form-override fieldset{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <script type="module">
 // ../demo/lib/vendio-demo.js
@@ -628,19 +634,6 @@ function fadeIn(element, options = {}) {
 function fadeOut(element, options = {}) {
   return fadeTo(element, 0, options);
 }
-function stackingSiblings(element) {
-  const parent = element.parentElement;
-  if (!parent) return [];
-  return [...parent.children].filter((el) => el instanceof ElementBase && el !== element);
-}
-function zIndexOf(element) {
-  const value = parseInt(element.style.zIndex || getComputedStyle(element).zIndex, 10);
-  return Number.isFinite(value) ? value : 0;
-}
-function bringToFront(element) {
-  const values = stackingSiblings(element).map(zIndexOf);
-  element.style.zIndex = String(Math.max(0, ...values) + 1);
-}
 var states = /* @__PURE__ */ new WeakMap();
 function initConfig(element, defaults2, options, update) {
   const values = { ...defaults2 };
@@ -693,6 +686,13 @@ function registerScroller(component, scroller) {
 }
 function scrollerOf(container) {
   return scrollers.get(container) ?? container;
+}
+function renderedScale(element) {
+  const rect = element.getBoundingClientRect();
+  return {
+    x: element.offsetWidth ? rect.width / element.offsetWidth : 1,
+    y: element.offsetHeight ? rect.height / element.offsetHeight : 1
+  };
 }
 var TAP_DURATION = 480;
 var SCROLL_DURATION = 850;
@@ -809,10 +809,11 @@ async function userScrollUntilVisible(container, target, options = {}) {
   const { buffer = {}, tolerance = SCROLL_TOLERANCE } = options;
   const band = scroller.getBoundingClientRect();
   const t = target.getBoundingClientRect();
+  const scale = renderedScale(scroller);
   const maxTop = scroller.scrollHeight - scroller.clientHeight;
   const maxLeft = scroller.scrollWidth - scroller.clientWidth;
-  const dy = maxTop > 0 ? axisDelta(t.top, t.bottom, band.top + (buffer.top ?? 0), band.bottom - (buffer.bottom ?? 0)) : 0;
-  const dx = maxLeft > 0 ? axisDelta(t.left, t.right, band.left + (buffer.left ?? 0), band.right - (buffer.right ?? 0)) : 0;
+  const dy = maxTop > 0 ? axisDelta(t.top, t.bottom, band.top + (buffer.top ?? 0) * scale.y, band.bottom - (buffer.bottom ?? 0) * scale.y) / scale.y : 0;
+  const dx = maxLeft > 0 ? axisDelta(t.left, t.right, band.left + (buffer.left ?? 0) * scale.x, band.right - (buffer.right ?? 0) * scale.x) / scale.x : 0;
   const startTop = scroller.scrollTop;
   const startLeft = scroller.scrollLeft;
   const endTop = Math.min(maxTop, Math.max(0, startTop + dy));
@@ -839,7 +840,7 @@ function attachStyledShadow(host) {
   if (sheet === void 0) {
     ensureFont();
     sheet = new CSSStyleSheet();
-    sheet.replaceSync(`*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:var(--font-vendio-sans,"Inter",ui-sans-serif,system-ui,sans-serif);font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1{left:.25rem}.left-1\\/2{left:50%}.left-3{left:.75rem}.right-1{right:.25rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1{top:.25rem}.top-1\\/2{top:50%}.top-4{top:1rem}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.m-0{margin:0}.-mx-4{margin-left:-1rem;margin-right:-1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\\.5{margin-top:.125rem;margin-bottom:.125rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-2\\.5{margin-top:.625rem;margin-bottom:.625rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.mb-2{margin-bottom:.5rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.line-clamp-2{-webkit-line-clamp:2}.line-clamp-2,.line-clamp-4{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}.line-clamp-4{-webkit-line-clamp:4}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.size-10{width:2.5rem;height:2.5rem}.size-16{width:4rem;height:4rem}.size-full{width:100%;height:100%}.h-1{height:.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\\[1px\\]{height:1px}.h-\\[22px\\]{height:22px}.h-\\[calc\\(100\\%\\+4rem\\)\\]{height:calc(100% + 4rem)}.h-auto{height:auto}.h-full{height:100%}.h-px{height:1px}.max-h-\\[calc\\(100\\%-1rem\\)\\]{max-height:calc(100% - 1rem)}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-8{min-height:2rem}.min-h-full{min-height:100%}.w-1\\/3{width:33.333333%}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:.75rem}.w-3\\.5{width:.875rem}.w-3\\/4{width:75%}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\\[22px\\]{width:22px}.w-auto{width:auto}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.w-min{width:-moz-min-content;width:min-content}.min-w-0{min-width:0}.min-w-28{min-width:7rem}.min-w-4{min-width:1rem}.min-w-60{min-width:15rem}.max-w-3xl{max-width:48rem}.max-w-full{max-width:100%}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.basis-full{flex-basis:100%}.-translate-x-1\\/2{--tw-translate-x:-50%}.-translate-x-1\\/2,.-translate-y-1\\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\\/2{--tw-translate-y:-50%}.-rotate-90{--tw-rotate:-90deg}.-rotate-90,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-not-allowed{cursor:not-allowed}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize-none{resize:none}.list-disc{list-style-type:disc}.grid-cols-\\[7rem_minmax\\(0\\2c 1fr\\)\\]{grid-template-columns:7rem minmax(0,1fr)}.grid-cols-\\[auto_1fr_auto\\]{grid-template-columns:auto 1fr auto}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-stretch{justify-content:stretch}.gap-0\\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-border>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(var(--border)/var(--tw-divide-opacity,1))}.self-end{align-self:flex-end}.self-center{align-self:center}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-hidden{overflow-y:hidden}.truncate{overflow:hidden;white-space:nowrap}.text-ellipsis,.truncate{text-overflow:ellipsis}.whitespace-normal{white-space:normal}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-\\[1\\.75rem\\]{border-radius:1.75rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-b-lg{border-bottom-right-radius:.5rem;border-bottom-left-radius:.5rem}.rounded-t-\\[1\\.5rem\\]{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-t-lg{border-top-left-radius:.5rem;border-top-right-radius:.5rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-border{--tw-border-opacity:1;border-color:rgb(var(--border)/var(--tw-border-opacity,1))}.border-border\\/50{border-color:rgb(var(--border)/.5)}.border-border\\/60{border-color:rgb(var(--border)/.6)}.border-input{--tw-border-opacity:1;border-color:rgb(var(--input)/var(--tw-border-opacity,1))}.border-primary{--tw-border-opacity:1;border-color:rgb(var(--primary)/var(--tw-border-opacity,1))}.border-ring{--tw-border-opacity:1;border-color:rgb(var(--ring)/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-\\[rgb\\(253_254_254\\)\\]{--tw-bg-opacity:1;background-color:rgb(253 254 254/var(--tw-bg-opacity,1))}.bg-\\[rgb\\(36_38_40\\/0\\.6\\)\\]{background-color:rgb(36 38 40/.6)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(var(--background)/var(--tw-bg-opacity,1))}.bg-background\\/80{background-color:rgb(var(--background)/.8)}.bg-background\\/85{background-color:rgb(var(--background)/.85)}.bg-background\\/90{background-color:rgb(var(--background)/.9)}.bg-border{--tw-bg-opacity:1;background-color:rgb(var(--border)/var(--tw-bg-opacity,1))}.bg-card{--tw-bg-opacity:1;background-color:rgb(var(--card)/var(--tw-bg-opacity,1))}.bg-destructive{--tw-bg-opacity:1;background-color:rgb(var(--destructive)/var(--tw-bg-opacity,1))}.bg-muted{--tw-bg-opacity:1;background-color:rgb(var(--muted)/var(--tw-bg-opacity,1))}.bg-muted-foreground\\/10{background-color:rgb(var(--muted-foreground)/.1)}.bg-muted\\/35{background-color:rgb(var(--muted)/.35)}.bg-muted\\/50{background-color:rgb(var(--muted)/.5)}.bg-muted\\/60{background-color:rgb(var(--muted)/.6)}.bg-note{--tw-bg-opacity:1;background-color:rgb(var(--note)/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(var(--page)/var(--tw-bg-opacity,1))}.bg-primary{--tw-bg-opacity:1;background-color:rgb(var(--primary)/var(--tw-bg-opacity,1))}.bg-primary\\/10{background-color:rgb(var(--primary)/.1)}.bg-primary\\/20{background-color:rgb(var(--primary)/.2)}.bg-promo{--tw-bg-opacity:1;background-color:rgb(157 13 17/var(--tw-bg-opacity,1))}.bg-ring{--tw-bg-opacity:1;background-color:rgb(var(--ring)/var(--tw-bg-opacity,1))}.bg-secondary{--tw-bg-opacity:1;background-color:rgb(var(--secondary)/var(--tw-bg-opacity,1))}.bg-success{--tw-bg-opacity:1;background-color:rgb(var(--success)/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-muted-foreground\\/25{--tw-gradient-from:rgb(var(--muted-foreground)/0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--muted-foreground)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-muted\\/60{--tw-gradient-from:rgb(var(--muted)/0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--muted)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-background{--tw-gradient-to:rgb(var(--background)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgb(var(--background)/1) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-muted-foreground\\/25{--tw-gradient-to:rgb(var(--muted-foreground)/0.25) var(--tw-gradient-to-position)}.to-muted\\/40{--tw-gradient-to:rgb(var(--muted)/0.4) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-cover{background-size:cover}.bg-center{background-position:50%}.stroke-muted-foreground\\/20{stroke:rgb(var(--muted-foreground)/.2)}.stroke-primary{stroke:rgb(var(--primary)/1)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0{padding-left:0;padding-right:0}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.px-\\[3px\\]{padding-left:3px;padding-right:3px}.py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-3{padding-left:.75rem}.pl-4{padding-left:1rem}.pr-2{padding-right:.5rem}.pt-0{padding-top:0}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\\[0\\.16em\\]{letter-spacing:.16em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-\\[\\#F1B422\\]{--tw-text-opacity:1;color:rgb(241 180 34/var(--tw-text-opacity,1))}.text-\\[rgb\\(36_38_40\\)\\]{--tw-text-opacity:1;color:rgb(36 38 40/var(--tw-text-opacity,1))}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-accent-foreground{--tw-text-opacity:1;color:rgb(var(--accent-foreground)/var(--tw-text-opacity,1))}.text-card-foreground{--tw-text-opacity:1;color:rgb(var(--card-foreground)/var(--tw-text-opacity,1))}.text-destructive-foreground{--tw-text-opacity:1;color:rgb(var(--destructive-foreground)/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(var(--foreground)/var(--tw-text-opacity,1))}.text-foreground\\/60{color:rgb(var(--foreground)/.6)}.text-link{--tw-text-opacity:1;color:rgb(var(--link)/var(--tw-text-opacity,1))}.text-muted-foreground{--tw-text-opacity:1;color:rgb(var(--muted-foreground)/var(--tw-text-opacity,1))}.text-muted-foreground\\/60{color:rgb(var(--muted-foreground)/.6)}.text-note-foreground{--tw-text-opacity:1;color:rgb(var(--note-foreground)/var(--tw-text-opacity,1))}.text-primary{--tw-text-opacity:1;color:rgb(var(--primary)/var(--tw-text-opacity,1))}.text-primary-foreground,.text-promo-foreground{--tw-text-opacity:1;color:rgb(var(--primary-foreground)/var(--tw-text-opacity,1))}.text-secondary-foreground{--tw-text-opacity:1;color:rgb(var(--secondary-foreground)/var(--tw-text-opacity,1))}.text-success-foreground{--tw-text-opacity:1;color:rgb(var(--success-foreground)/var(--tw-text-opacity,1))}.overline{text-decoration-line:overline}.line-through{text-decoration-line:line-through}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-50{opacity:.5}.opacity-65{opacity:.65}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-ring{--tw-ring-opacity:1;--tw-ring-color:rgb(var(--ring)/var(--tw-ring-opacity,1))}.ring-ring\\/30{--tw-ring-color:rgb(var(--ring)/0.3)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-\\[1px\\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\\[1px\\]{--tw-backdrop-blur:blur(1px)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.\\[mask-image\\:linear-gradient\\(to_bottom\\2c transparent_0\\%\\2c white_40\\%\\)\\]{-webkit-mask-image:linear-gradient(180deg,transparent 0,#fff 40%);mask-image:linear-gradient(180deg,transparent 0,#fff 40%)}.\\[overflow-wrap\\:anywhere\\]{overflow-wrap:anywhere}.first\\:pt-0:first-child{padding-top:0}.last\\:pb-0:last-child{padding-bottom:0}.empty\\:hidden:empty{display:none}.disabled\\:pointer-events-none:disabled{pointer-events:none}.disabled\\:opacity-50:disabled{opacity:.5}@media (min-width:640px){.sm\\:text-right{text-align:right}}
+    sheet.replaceSync(`*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:var(--font-vendio-sans,"Inter",ui-sans-serif,system-ui,sans-serif);font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.left-1{left:.25rem}.left-1\\/2{left:50%}.left-3{left:.75rem}.right-1{right:.25rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-1{top:.25rem}.top-1\\/2{top:50%}.top-4{top:1rem}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.m-0{margin:0}.-mx-4{margin-left:-1rem;margin-right:-1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-0\\.5{margin-top:.125rem;margin-bottom:.125rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-2\\.5{margin-top:.625rem;margin-bottom:.625rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.mb-2{margin-bottom:.5rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.line-clamp-2{-webkit-line-clamp:2}.line-clamp-2,.line-clamp-4{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}.line-clamp-4{-webkit-line-clamp:4}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.size-10{width:2.5rem;height:2.5rem}.size-16{width:4rem;height:4rem}.size-full{width:100%;height:100%}.h-1{height:.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\\[1px\\]{height:1px}.h-\\[22px\\]{height:22px}.h-\\[calc\\(100\\%\\+4rem\\)\\]{height:calc(100% + 4rem)}.h-auto{height:auto}.h-full{height:100%}.h-px{height:1px}.max-h-\\[calc\\(100\\%-1rem\\)\\]{max-height:calc(100% - 1rem)}.max-h-full{max-height:100%}.min-h-0{min-height:0}.min-h-8{min-height:2rem}.min-h-full{min-height:100%}.w-1\\/3{width:33.333333%}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-3{width:.75rem}.w-3\\.5{width:.875rem}.w-3\\/4{width:75%}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\\[22px\\]{width:22px}.w-auto{width:auto}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.w-min{width:-moz-min-content;width:min-content}.min-w-0{min-width:0}.min-w-28{min-width:7rem}.min-w-4{min-width:1rem}.min-w-60{min-width:15rem}.max-w-3xl{max-width:48rem}.max-w-full{max-width:100%}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow,.grow{flex-grow:1}.basis-full{flex-basis:100%}.-translate-x-1\\/2{--tw-translate-x:-50%}.-translate-x-1\\/2,.-translate-y-1\\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\\/2{--tw-translate-y:-50%}.-rotate-90{--tw-rotate:-90deg}.-rotate-90,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-not-allowed{cursor:not-allowed}.touch-none{touch-action:none}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize-none{resize:none}.list-disc{list-style-type:disc}.grid-cols-\\[7rem_minmax\\(0\\2c 1fr\\)\\]{grid-template-columns:7rem minmax(0,1fr)}.grid-cols-\\[auto_1fr_auto\\]{grid-template-columns:auto 1fr auto}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.place-items-center{place-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-stretch{justify-content:stretch}.gap-0\\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1{row-gap:.25rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-border>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(var(--border)/var(--tw-divide-opacity,1))}.self-end{align-self:flex-end}.self-center{align-self:center}.self-stretch{align-self:stretch}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-hidden{overflow-y:hidden}.truncate{overflow:hidden;white-space:nowrap}.text-ellipsis,.truncate{text-overflow:ellipsis}.whitespace-normal{white-space:normal}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-\\[1\\.75rem\\]{border-radius:1.75rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-none{border-radius:0}.rounded-xl{border-radius:.75rem}.rounded-b-lg{border-bottom-right-radius:.5rem;border-bottom-left-radius:.5rem}.rounded-t-\\[1\\.5rem\\]{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-t-lg{border-top-left-radius:.5rem;border-top-right-radius:.5rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-accent{--tw-border-opacity:1;border-color:rgb(var(--accent)/var(--tw-border-opacity,1))}.border-border{--tw-border-opacity:1;border-color:rgb(var(--border)/var(--tw-border-opacity,1))}.border-border\\/50{border-color:rgb(var(--border)/.5)}.border-border\\/60{border-color:rgb(var(--border)/.6)}.border-input{--tw-border-opacity:1;border-color:rgb(var(--input)/var(--tw-border-opacity,1))}.border-primary{--tw-border-opacity:1;border-color:rgb(var(--primary)/var(--tw-border-opacity,1))}.border-ring{--tw-border-opacity:1;border-color:rgb(var(--ring)/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-\\[rgb\\(253_254_254\\)\\]{--tw-bg-opacity:1;background-color:rgb(253 254 254/var(--tw-bg-opacity,1))}.bg-\\[rgb\\(36_38_40\\/0\\.6\\)\\]{background-color:rgb(36 38 40/.6)}.bg-accent{--tw-bg-opacity:1;background-color:rgb(var(--accent)/var(--tw-bg-opacity,1))}.bg-background{--tw-bg-opacity:1;background-color:rgb(var(--background)/var(--tw-bg-opacity,1))}.bg-background\\/80{background-color:rgb(var(--background)/.8)}.bg-background\\/85{background-color:rgb(var(--background)/.85)}.bg-background\\/90{background-color:rgb(var(--background)/.9)}.bg-border{--tw-bg-opacity:1;background-color:rgb(var(--border)/var(--tw-bg-opacity,1))}.bg-card{--tw-bg-opacity:1;background-color:rgb(var(--card)/var(--tw-bg-opacity,1))}.bg-destructive{--tw-bg-opacity:1;background-color:rgb(var(--destructive)/var(--tw-bg-opacity,1))}.bg-muted{--tw-bg-opacity:1;background-color:rgb(var(--muted)/var(--tw-bg-opacity,1))}.bg-muted-foreground\\/10{background-color:rgb(var(--muted-foreground)/.1)}.bg-muted\\/35{background-color:rgb(var(--muted)/.35)}.bg-muted\\/50{background-color:rgb(var(--muted)/.5)}.bg-muted\\/60{background-color:rgb(var(--muted)/.6)}.bg-note{--tw-bg-opacity:1;background-color:rgb(var(--note)/var(--tw-bg-opacity,1))}.bg-page{--tw-bg-opacity:1;background-color:rgb(var(--page)/var(--tw-bg-opacity,1))}.bg-primary{--tw-bg-opacity:1;background-color:rgb(var(--primary)/var(--tw-bg-opacity,1))}.bg-primary\\/10{background-color:rgb(var(--primary)/.1)}.bg-primary\\/20{background-color:rgb(var(--primary)/.2)}.bg-promo{--tw-bg-opacity:1;background-color:rgb(157 13 17/var(--tw-bg-opacity,1))}.bg-ring{--tw-bg-opacity:1;background-color:rgb(var(--ring)/var(--tw-bg-opacity,1))}.bg-secondary{--tw-bg-opacity:1;background-color:rgb(var(--secondary)/var(--tw-bg-opacity,1))}.bg-success{--tw-bg-opacity:1;background-color:rgb(var(--success)/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-muted-foreground\\/25{--tw-gradient-from:rgb(var(--muted-foreground)/0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--muted-foreground)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-muted\\/60{--tw-gradient-from:rgb(var(--muted)/0.6) var(--tw-gradient-from-position);--tw-gradient-to:rgb(var(--muted)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-background{--tw-gradient-to:rgb(var(--background)/0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgb(var(--background)/1) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-muted-foreground\\/25{--tw-gradient-to:rgb(var(--muted-foreground)/0.25) var(--tw-gradient-to-position)}.to-muted\\/40{--tw-gradient-to:rgb(var(--muted)/0.4) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-cover{background-size:cover}.bg-center{background-position:50%}.stroke-muted-foreground\\/20{stroke:rgb(var(--muted-foreground)/.2)}.stroke-primary{stroke:rgb(var(--primary)/1)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0{padding-left:0;padding-right:0}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-8{padding-left:2rem;padding-right:2rem}.px-\\[3px\\]{padding-left:3px;padding-right:3px}.py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-3{padding-left:.75rem}.pl-4{padding-left:1rem}.pr-2{padding-right:.5rem}.pt-0{padding-top:0}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\\[0\\.16em\\]{letter-spacing:.16em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.text-\\[\\#F1B422\\]{--tw-text-opacity:1;color:rgb(241 180 34/var(--tw-text-opacity,1))}.text-\\[rgb\\(36_38_40\\)\\]{--tw-text-opacity:1;color:rgb(36 38 40/var(--tw-text-opacity,1))}.text-accent{--tw-text-opacity:1;color:rgb(var(--accent)/var(--tw-text-opacity,1))}.text-accent-foreground{--tw-text-opacity:1;color:rgb(var(--accent-foreground)/var(--tw-text-opacity,1))}.text-card-foreground{--tw-text-opacity:1;color:rgb(var(--card-foreground)/var(--tw-text-opacity,1))}.text-destructive-foreground{--tw-text-opacity:1;color:rgb(var(--destructive-foreground)/var(--tw-text-opacity,1))}.text-foreground{--tw-text-opacity:1;color:rgb(var(--foreground)/var(--tw-text-opacity,1))}.text-foreground\\/60{color:rgb(var(--foreground)/.6)}.text-link{--tw-text-opacity:1;color:rgb(var(--link)/var(--tw-text-opacity,1))}.text-muted-foreground{--tw-text-opacity:1;color:rgb(var(--muted-foreground)/var(--tw-text-opacity,1))}.text-muted-foreground\\/60{color:rgb(var(--muted-foreground)/.6)}.text-note-foreground{--tw-text-opacity:1;color:rgb(var(--note-foreground)/var(--tw-text-opacity,1))}.text-primary{--tw-text-opacity:1;color:rgb(var(--primary)/var(--tw-text-opacity,1))}.text-primary-foreground,.text-promo-foreground{--tw-text-opacity:1;color:rgb(var(--primary-foreground)/var(--tw-text-opacity,1))}.text-secondary-foreground{--tw-text-opacity:1;color:rgb(var(--secondary-foreground)/var(--tw-text-opacity,1))}.text-success-foreground{--tw-text-opacity:1;color:rgb(var(--success-foreground)/var(--tw-text-opacity,1))}.overline{text-decoration-line:overline}.line-through{text-decoration-line:line-through}.underline-offset-4{text-underline-offset:4px}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-50{opacity:.5}.opacity-65{opacity:.65}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-ring{--tw-ring-opacity:1;--tw-ring-color:rgb(var(--ring)/var(--tw-ring-opacity,1))}.ring-ring\\/30{--tw-ring-color:rgb(var(--ring)/0.3)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-\\[1px\\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\\[1px\\]{--tw-backdrop-blur:blur(1px)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in{transition-timing-function:cubic-bezier(.4,0,1,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.\\[mask-image\\:linear-gradient\\(to_bottom\\2c transparent_0\\%\\2c white_40\\%\\)\\]{-webkit-mask-image:linear-gradient(180deg,transparent 0,#fff 40%);mask-image:linear-gradient(180deg,transparent 0,#fff 40%)}.\\[overflow-wrap\\:anywhere\\]{overflow-wrap:anywhere}.first\\:pt-0:first-child{padding-top:0}.last\\:pb-0:last-child{padding-bottom:0}.empty\\:hidden:empty{display:none}.disabled\\:pointer-events-none:disabled{pointer-events:none}.disabled\\:opacity-50:disabled{opacity:.5}@media (min-width:640px){.sm\\:text-right{text-align:right}}
 /* Per-shadow-root styling: tokens live on :host so they neither read from nor
    leak to the host page. Appended to the compiled Tailwind in the baked sheet. */
 :host {
@@ -972,7 +973,7 @@ var Conversation = class extends ElementBase {
     }
     this.#refresh();
     const paddingTop = parseFloat(getComputedStyle(this).paddingTop) || 0;
-    const offset = turn.getBoundingClientRect().top - this.getBoundingClientRect().top - this.clientTop;
+    const offset = (turn.getBoundingClientRect().top - this.getBoundingClientRect().top) / renderedScale(this).y - this.clientTop;
     const max = Math.max(0, this.scrollHeight - this.clientHeight);
     const start = this.scrollTop;
     const end = Math.min(max, Math.max(0, start + offset - paddingTop));
@@ -1286,7 +1287,7 @@ var Header = class extends ElementBase {
   #root;
   constructor(options) {
     super();
-    initConfig(this, { agentName: "Vendio" }, options, () => this.#render());
+    initConfig(this, { agentName: "Vendio", collapsed: false }, options, () => this.#render());
     this.#root = attachStyledShadow(this);
     this.#render();
   }
@@ -1294,11 +1295,12 @@ var Header = class extends ElementBase {
     const name = this.agentName;
     const brand = name === "Vendio" ? WORDMARK : `<span class="text-xl font-bold text-primary">${esc(name)}</span>`;
     const action = (label, svg2) => `<button type="button" tabindex="-1" class="grid h-7 w-7 place-items-center rounded-md bg-secondary" aria-label="${label}">${svg2}</button>`;
-    this.#root.innerHTML = // headerVariants' expanded form: h-20 rounded-t-lg.
-    `<div class="vd-header-bar flex h-20 items-center justify-between rounded-t-lg border-b border-border bg-page px-4"><div class="flex items-center gap-1"><div class="vendio-logo block h-9 w-9"></div>${brand}</div><div class="flex items-center gap-2 text-secondary-foreground">` + action("New chat", ICONS.newChat) + action("Help", ICONS.help) + action("Minimise", ICONS.minimise) + `<button type="button" tabindex="-1" class="grid h-10 w-10 place-items-center rounded-lg bg-secondary" aria-label="Close">${ICONS.close}</button></div></div>`;
+    const bar = this.collapsed ? "h-12 rounded-none shadow-lg" : "h-20 rounded-t-lg";
+    const close = this.collapsed ? "h-8 w-8 rounded-md" : "h-10 w-10 rounded-lg";
+    this.#root.innerHTML = `<div class="vd-header-bar flex ${bar} items-center justify-between border-b border-border bg-page px-4"><div class="flex items-center gap-1"><div class="vendio-logo block h-9 w-9"></div>${brand}</div><div class="flex items-center gap-2 text-secondary-foreground">` + action("New chat", ICONS.newChat) + action("Help", ICONS.help) + action("Minimise", ICONS.minimise) + `<button type="button" tabindex="-1" class="grid ${close} place-items-center bg-secondary" aria-label="Close">${ICONS.close}</button></div></div>`;
   }
 };
-configProperties(Header, ["agentName"]);
+configProperties(Header, ["agentName", "collapsed"]);
 define("vio-demo-header", Header);
 var FRAME_SLOTS = `
 <slot name="header"></slot>
@@ -1576,9 +1578,9 @@ function multiSelectActions(compact) {
 function syncChecks(root, selected) {
   const chosen = new Set(selected);
   const rows = [...root.querySelectorAll("[data-label]")];
-  for (const row of rows) {
-    const on = chosen.has(row.dataset.label ?? "");
-    const box = row.querySelector(".vd-check");
+  for (const row2 of rows) {
+    const on = chosen.has(row2.dataset.label ?? "");
+    const box = row2.querySelector(".vd-check");
     if (!box) continue;
     box.classList.toggle("border-border", !on);
     box.classList.toggle("border-primary", on);
@@ -1587,7 +1589,7 @@ function syncChecks(root, selected) {
   }
   const toggle = root.querySelector('[data-action="select-all"]');
   if (!toggle) return;
-  const all = rows.length > 0 && rows.every((row) => chosen.has(row.dataset.label ?? ""));
+  const all = rows.length > 0 && rows.every((row2) => chosen.has(row2.dataset.label ?? ""));
   const label = all ? "Deselect All" : "Select All";
   if (toggle.textContent !== label) toggle.innerHTML = (all ? COPY : ICONS.copy) + label;
 }
@@ -2293,10 +2295,10 @@ var ProductCard = class extends ElementBase {
   }
   #syncCollapsed(animated) {
     const collapsed = this.collapsed && !this.prominentPurchase;
-    for (const row of this.#root.querySelectorAll(".vd-collapsible")) {
-      const appearing = row.hidden && !collapsed;
-      row.hidden = collapsed;
-      if (appearing && animated) void animate(row, FADE_IN, { duration: EXPAND_FADE, easing: "ease-out" });
+    for (const row2 of this.#root.querySelectorAll(".vd-collapsible")) {
+      const appearing = row2.hidden && !collapsed;
+      row2.hidden = collapsed;
+      if (appearing && animated) void animate(row2, FADE_IN, { duration: EXPAND_FADE, easing: "ease-out" });
     }
     const toggle = this.#query("collapse");
     toggle?.setAttribute("aria-label", collapsed ? "Expand" : "Collapse");
@@ -2688,6 +2690,7 @@ var EMBED_ICONS = {
     '<path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/>'
   ),
   chevronRight: svg('<path d="M9 6l6 6l-6 6"/>'),
+  x: svg('<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>'),
   send: svg('<path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/>'),
   messageCircle: svg(
     '<path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/>'
@@ -2771,6 +2774,7 @@ var SEARCH_QUERY_MIN_LENGTH = 2;
 var EXPAND_MS = 250;
 var COLLAPSE_MS = 200;
 var STYLE3 = `
+:host { isolation: isolate; } /* the panel's internal stacking (the rimmed chips) stays inside it, under whatever the page puts over it */
 .vd-ask { color: rgb(var(--foreground)); line-height: normal; }
 .vd-ask button, .vd-ask input { font-family: inherit; line-height: normal; letter-spacing: normal; }
 .vd-ask.panel { background: rgb(var(--page)); border-radius: 14px; }
@@ -3066,7 +3070,287 @@ var LaunchButton = class extends ElementBase {
 };
 configProperties(LaunchButton, ["label"]);
 define("vio-demo-launch-button", LaunchButton);
+var STRINGS2 = { placeholder: "Ask me anything", send: "Send message", dismiss: "Dismiss" };
+var PLACEHOLDER_FADE_MS = 300;
+var HIDE_MS = 300;
+var FADE_MS = 200;
+var ATTENTION_MS = 1480;
 var STYLE5 = `
+:host { display: block; container-type: inline-size; }
+.vd-bar-host.lowered { transform: translateY(120%); opacity: 0; }
+.vd-bar {
+  position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+  column-gap: 0; row-gap: 10px; align-items: center; padding: 14px 16px; background: rgb(var(--page));
+  border-radius: 14px; box-shadow: 0 2px 6px rgb(0 0 0 / 6%), 0 20px 48px rgb(0 0 0 / 12%);
+  color: rgb(var(--foreground)); line-height: normal;
+}
+.vd-bar button, .vd-bar input { font-family: inherit; line-height: normal; letter-spacing: normal; }
+.vd-bar .dismiss {
+  position: absolute; top: -12px; right: 6px; z-index: 3; width: 26px; height: 26px; display: inline-flex;
+  align-items: center; justify-content: center; padding: 0; background: rgb(var(--secondary));
+  color: rgb(var(--muted-foreground)); border: 1px solid rgb(var(--border)); border-radius: 9999px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 16%); cursor: pointer;
+}
+.vd-bar .dismiss svg { width: 15px; height: 15px; }
+.vd-bar .launchers-scroll { grid-column: 1 / -1; grid-row: 1; position: relative; min-width: 0; }
+.vd-bar .launchers-scroll::before, .vd-bar .launchers-scroll::after {
+  content: ''; position: absolute; top: -2px; bottom: -2px; width: 32px; pointer-events: none; opacity: 0;
+  transition: opacity 0.2s ease; z-index: 2;
+}
+.vd-bar .launchers-scroll::before { left: 0; background: linear-gradient(to right, rgb(var(--page)) 20%, transparent); }
+.vd-bar .launchers-scroll::after { right: 0; background: linear-gradient(to left, rgb(var(--page)) 20%, transparent); }
+.vd-bar .launchers-scroll.has-start-fade::before, .vd-bar .launchers-scroll.has-end-fade::after { opacity: 1; }
+.vd-bar .launchers {
+  display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0;
+  padding-block: 22px; margin-block: -22px;
+}
+.vd-bar .launchers::-webkit-scrollbar { display: none; }
+.vd-bar .launcher-primary { position: relative; display: inline-flex; }
+.vd-bar .launcher-glow {
+  position: absolute; inset: 0; z-index: 0; border-radius: 9999px;
+  background: linear-gradient(135deg, #1e9df1, #6366f1, #38bdf8); filter: blur(15px); opacity: 0; pointer-events: none;
+}
+.vd-bar .launcher-primary.attention .launcher-glow { animation: vd-bar-glow 1.48s ease-in-out both; }
+@keyframes vd-bar-glow {
+  0% { transform: scale(0.65); opacity: 0; }
+  45% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+.vd-bar .pill {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 32px;
+  padding: 0 10px; background: rgb(var(--secondary)); color: rgb(var(--secondary-foreground));
+  border: 1px solid rgb(var(--border)); border-radius: 9999px; font-size: 12px; font-weight: 500;
+  white-space: nowrap; flex-shrink: 0; cursor: pointer;
+}
+.vd-bar .pill .icon { display: inline-flex; width: 14px; height: 14px; flex-shrink: 0; }
+/* The product's pill SVG stays 14px; the bar's desktop rule enlarges only its 16px icon box. */
+.vd-bar .pill svg { width: 14px; height: 14px; }
+.vd-bar .pill.product::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, #1e9df1, #6366f1, #38bdf8);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.vd-bar .launcher-primary.attention .pill::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.72) 50%, transparent 65%);
+  background-size: 250% 100%; background-position: 150% 0; animation: vd-bar-shine 1s ease-in-out 0.1s both;
+}
+@keyframes vd-bar-shine {
+  0% { background-position: 150% 0; opacity: 1; }
+  85% { opacity: 1; }
+  100% { background-position: -160% 0; opacity: 0; }
+}
+.vd-bar .input-wrap { grid-column: 1; grid-row: 2; position: relative; min-width: 0; }
+.vd-bar .input-sparkle {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: none; align-items: center;
+  justify-content: center; color: rgb(var(--foreground)); pointer-events: none;
+}
+.vd-bar .input-wrap.has-sparkle .input-sparkle { display: inline-flex; }
+.vd-bar .input-sparkle svg { width: 14px; height: 14px; }
+.vd-bar .input {
+  width: 100%; height: 48px; padding: 0 18px; font-size: 16px; color: rgb(var(--foreground));
+  background: rgb(var(--background)); border: 1px solid rgb(var(--border)); border-radius: 10px; outline: none;
+  box-sizing: border-box;
+}
+.vd-bar .input-wrap.has-sparkle .input { padding-left: 34px; }
+.vd-bar .input::placeholder { color: rgb(var(--placeholder)); opacity: 1; transition: opacity 0.3s ease; }
+.vd-bar .input.placeholder-fade::placeholder { opacity: 0; }
+.vd-bar .actions { grid-column: 2; grid-row: 2; padding-left: 16px; box-sizing: border-box; display: flex; }
+.vd-bar .send {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+  position: relative; overflow: hidden; background: transparent; color: rgb(var(--primary-foreground));
+  border: none; border-radius: 10px; cursor: pointer; animation: vd-bar-pulse 2.4s ease-in-out infinite;
+}
+.vd-bar .send:disabled { cursor: default; opacity: 0.6; }
+.vd-bar .send::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg); background: conic-gradient(from 0deg, #1e9df1, #6366f1, #38bdf8, #1e9df1);
+  animation: vd-bar-spin 4s linear infinite; pointer-events: none; z-index: 0;
+}
+.vd-bar .send::after {
+  content: ''; position: absolute; inset: 2px; border-radius: 8px; background: rgb(var(--primary)); z-index: 1;
+  pointer-events: none;
+}
+.vd-bar .send svg { position: relative; z-index: 2; width: 18px; height: 18px; }
+@keyframes vd-bar-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgb(30 157 241 / 22%); }
+  50% { transform: scale(1.06); box-shadow: 0 0 28px rgb(30 157 241 / 38%); }
+}
+@keyframes vd-bar-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@container (min-width: 976px) {
+  .vd-bar { grid-template-columns: 1fr auto auto; grid-template-rows: auto; }
+  .vd-bar .input-wrap { grid-column: 1; grid-row: 1; }
+  .vd-bar .actions { grid-column: 2; grid-row: 1; }
+  .vd-bar .launchers-scroll { grid-column: 3; grid-row: 1; box-sizing: border-box; }
+  .vd-bar .launchers { padding-left: 16px; }
+  .vd-bar .pill { height: 48px; padding: 0 14px; font-size: 13px; gap: 8px; }
+  .vd-bar .pill .icon { width: 16px; height: 16px; }
+}
+@container (max-width: 782px) {
+  .vd-bar { padding: 11px 12px; row-gap: 8px; }
+  .vd-bar .actions { padding-left: 12px; }
+  .vd-bar .launchers { gap: 5px; }
+}
+@container (max-width: 560px) {
+  .vd-bar { border-radius: 14px 14px 0 0; }
+  .vd-bar .launchers-scroll { grid-column: 1 / -1; margin: 0 -12px; }
+  .vd-bar .launchers { padding-inline: 12px; }
+}
+@container (max-width: 340px) {
+  .vd-bar { grid-template-rows: auto; }
+  .vd-bar .launchers-scroll { display: none; }
+  .vd-bar .input-wrap, .vd-bar .actions { grid-row: 1; }
+}
+`;
+var LaunchBar = class extends ElementBase {
+  #root;
+  #transition = Promise.resolve();
+  constructor(options) {
+    super();
+    initConfig(
+      this,
+      {
+        placeholders: [],
+        placeholderIndex: 0,
+        primaryAction: void 0,
+        actions: [],
+        sent: false,
+        visible: true
+      },
+      options,
+      (key) => {
+        if (key === "sent") this.#syncSent();
+        else if (key === "placeholderIndex") this.#syncPlaceholder();
+        else if (key === "visible") this.#transition = this.#applyVisible(true);
+        else this.#render();
+      }
+    );
+    this.#root = attachStyledShadow(this);
+    this.#render();
+  }
+  /** The native message input. Use `type(bar.input, …)` and `.value` directly. */
+  get input() {
+    return this.#root.querySelector(".input");
+  }
+  /** The Send button. */
+  get sendButton() {
+    return this.#root.querySelector(".send");
+  }
+  /** The floating dismiss button above the bar's top-right corner. */
+  get dismissButton() {
+    return this.#root.querySelector(".dismiss");
+  }
+  /** The launcher action with this label. */
+  actionButton(label) {
+    const pills = this.#root.querySelectorAll(".pill");
+    if (!pills.length) throw new Error("The launch bar shows no actions in its current configuration.");
+    return findLabelled(pills, label, (el) => el.dataset.label, "launch-bar action");
+  }
+  /** Lower the bar out of view, as the product does while the agent drawer is open. */
+  hide() {
+    this.visible = false;
+    return this.#transition;
+  }
+  /** Raise the bar back into view. */
+  show() {
+    this.visible = true;
+    return this.#transition;
+  }
+  /** Fade the placeholder out, advance to the next one, and fade it in (the product rotates every 3s). */
+  async showNextPlaceholder() {
+    const input = required(this.#root.querySelector(".input"), "The launch-bar input");
+    if (this.placeholders.length < 2) return;
+    input.classList.add("placeholder-fade");
+    await delay(PLACEHOLDER_FADE_MS);
+    this.placeholderIndex = (this.placeholderIndex + 1) % this.placeholders.length;
+    input.classList.remove("placeholder-fade");
+    await delay(PLACEHOLDER_FADE_MS);
+  }
+  /** Pulse the primary action: a soft gradient glow behind it and a shine across it. */
+  async drawAttention() {
+    const primary = required(
+      this.#root.querySelector(".launcher-primary"),
+      "The launch-bar primary action"
+    );
+    primary.classList.remove("attention");
+    void primary.offsetWidth;
+    primary.classList.add("attention");
+    await delay(ATTENTION_MS);
+    primary.classList.remove("attention");
+  }
+  /** Type into the input, tap Send, then clear the input and show `sent`. */
+  async *typeAndSendQuestion(text) {
+    yield type(this.input, text);
+    yield tap(this.sendButton);
+    this.input.value = "";
+    this.sent = true;
+  }
+  #pill(prompt, primary) {
+    const svg2 = promptIcon(prompt.icon);
+    return `<button type="button" tabindex="-1" class="pill${primary ? " product" : ""}" data-label="${esc(prompt.label)}">` + (svg2 ? `<span class="icon">${svg2}</span>` : "") + `<span>${esc(prompt.label)}</span></button>`;
+  }
+  #render() {
+    const draft = this.#root.querySelector(".input")?.value ?? "";
+    const primary = this.primaryAction ? `<span class="launcher-primary"><span class="launcher-glow"></span>${this.#pill(this.primaryAction, true)}</span>` : "";
+    this.#root.innerHTML = `<style>${STYLE5}</style><div class="vd-bar-host${this.visible ? "" : " lowered"}"><div class="vd-bar"><button type="button" tabindex="-1" class="dismiss" aria-label="${STRINGS2.dismiss}">${EMBED_ICONS.x}</button><div class="launchers-scroll"><div class="launchers">` + primary + this.actions.map((prompt) => this.#pill(prompt, false)).join("") + `</div></div><div class="input-wrap"><span class="input-sparkle" aria-hidden="true">${EMBED_ICONS.sparkles}</span><input class="input" type="text" autocomplete="off" spellcheck="false" tabindex="-1"></div><div class="actions"><button type="button" tabindex="-1" class="send" aria-label="${STRINGS2.send}">${EMBED_ICONS.send}</button></div></div></div>`;
+    const input = this.input;
+    input.value = draft;
+    watchValue(input, () => this.#syncSent());
+    this.#root.querySelector(".launchers")?.addEventListener("scroll", () => this.#updateFade());
+    this.#syncPlaceholder();
+    this.#syncSent();
+    requestAnimationFrame(() => this.#updateFade());
+  }
+  #syncPlaceholder() {
+    const input = this.#root.querySelector(".input");
+    if (!input) return;
+    const placeholder = this.placeholders[this.placeholderIndex] ?? STRINGS2.placeholder;
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", placeholder);
+  }
+  /** The sparkle shows while the input is empty; sent disables the input and Send. */
+  #syncSent() {
+    const input = this.#root.querySelector(".input");
+    const send = this.#root.querySelector(".send");
+    if (!input || !send) return;
+    input.disabled = this.sent;
+    send.disabled = this.sent;
+    this.#root.querySelector(".input-wrap")?.classList.toggle("has-sparkle", input.value.length === 0);
+  }
+  #updateFade() {
+    const launchers = this.#root.querySelector(".launchers");
+    const wrap = this.#root.querySelector(".launchers-scroll");
+    if (!launchers || !wrap) return;
+    wrap.classList.toggle("has-start-fade", launchers.scrollLeft > 0);
+    wrap.classList.toggle("has-end-fade", launchers.scrollLeft + launchers.clientWidth < launchers.scrollWidth - 1);
+  }
+  async #applyVisible(animated) {
+    const host = this.#root.querySelector(".vd-bar-host");
+    if (!host) return;
+    const lowered = !this.visible;
+    if (host.classList.contains("lowered") === lowered) return;
+    if (!animated) {
+      host.classList.toggle("lowered", lowered);
+      return;
+    }
+    const raised = { transform: "none", opacity: 1 };
+    const down = { transform: "translateY(120%)", opacity: 0 };
+    const [from, to] = lowered ? [raised, down] : [down, raised];
+    host.classList.toggle("lowered", lowered);
+    await Promise.all([
+      animate(host, [{ transform: from.transform }, { transform: to.transform }], { duration: HIDE_MS, easing: "ease" }),
+      animate(host, [{ opacity: from.opacity }, { opacity: to.opacity }], { duration: FADE_MS, easing: "ease" })
+    ]);
+  }
+};
+configProperties(LaunchBar, ["placeholders", "placeholderIndex", "primaryAction", "actions", "sent", "visible"]);
+define("vio-demo-launch-bar", LaunchBar);
+var STYLE6 = `
 .vd-voice-band { display: flex; justify-content: center; }
 .vd-voice-band .vd-voice {
   display: flex; align-items: center; gap: 14px; max-width: 100%; padding: 12px 20px 12px 12px;
@@ -3110,7 +3394,7 @@ var TextVoice = class extends ElementBase {
   constructor() {
     super();
     const root = attachStyledShadow(this);
-    root.innerHTML = `<style>${STYLE5}</style><div class="vd-voice-band"><div class="vd-voice" hidden><span class="vd-voice-mic" aria-hidden="true">${ICONS.mic}</span><p class="vd-voice-text"></p></div></div>`;
+    root.innerHTML = `<style>${STYLE6}</style><div class="vd-voice-band"><div class="vd-voice" hidden><span class="vd-voice-mic" aria-hidden="true">${ICONS.mic}</span><p class="vd-voice-text"></p></div></div>`;
     this.#card = root.querySelector(".vd-voice");
     this.#text = root.querySelector(".vd-voice-text");
   }
@@ -3162,7 +3446,7 @@ var TextVoice = class extends ElementBase {
   }
 };
 define("vio-demo-text-voice", TextVoice);
-var STYLE6 = `<style>
+var STYLE7 = `<style>
 :host { width: 640px; max-width: 100%; box-sizing: border-box; }
 .dialog { font: 13px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1f1f1f; background: #fff;
   border: 1px solid rgba(0,0,0,0.14); border-radius: 12px; overflow: hidden;
@@ -3240,7 +3524,7 @@ var FilePicker = class extends ElementBase {
     const places = PLACES.map(
       (place) => `<div class="place${place === "Pictures" ? " current" : ""}">${FOLDER}${place}</div>`
     ).join("");
-    this.#root.innerHTML = STYLE6 + `<div class="dialog" role="dialog" aria-label="Open"><div class="toolbar"><span class="dots"><i></i><i></i><i></i></span><span class="nav">${CHEVRON3("m15 18-6-6 6-6")}${CHEVRON3("m9 18 6-6-6-6")}</span><span class="folder">Pictures</span><span class="search">${SEARCH}Search</span></div><div class="body"><nav class="side"><p class="side-heading">Favourites</p>${places}</nav><div class="files">${files}</div></div><div class="footer"><span class="kind">Image files</span><button type="button" tabindex="-1" class="btn cancel">Cancel</button><button type="button" tabindex="-1" class="btn open">Open</button></div></div>`;
+    this.#root.innerHTML = STYLE7 + `<div class="dialog" role="dialog" aria-label="Open"><div class="toolbar"><span class="dots"><i></i><i></i><i></i></span><span class="nav">${CHEVRON3("m15 18-6-6 6-6")}${CHEVRON3("m9 18 6-6-6-6")}</span><span class="folder">Pictures</span><span class="search">${SEARCH}Search</span></div><div class="body"><nav class="side"><p class="side-heading">Favourites</p>${places}</nav><div class="files">${files}</div></div><div class="footer"><span class="kind">Image files</span><button type="button" tabindex="-1" class="btn cancel">Cancel</button><button type="button" tabindex="-1" class="btn open">Open</button></div></div>`;
     this.#applySelection();
   }
   /** Selection is updated in place so its highlight transitions. */
@@ -3328,7 +3612,7 @@ var GRID_ICON = glyph(
   '<path d="M4 4h16v16h-16z"/><path d="M4 9h16"/><path d="M4 15h16"/><path d="M9 4v16"/><path d="M15 4v16"/>',
   22
 );
-var STYLE7 = `<style>
+var STYLE8 = `<style>
 :host { position: relative; width: 100%; height: 100%; overflow: hidden; box-sizing: border-box; }
 .sheet { position: absolute; inset: 0; background: #000; overflow: hidden; }
 .view { position: absolute; inset: 0; background-repeat: no-repeat; }
@@ -3359,7 +3643,7 @@ var Camera = class extends ElementBase {
       (key) => key === "state" ? this.#applyState() : this.#applyImages()
     );
     this.#root = attachStyledShadow(this);
-    this.#root.innerHTML = STYLE7 + `<div class="sheet" aria-hidden="true"><div class="view"></div><div class="top">${FLASH_ICON}<span class="mode">PHOTO</span>${GRID_ICON}</div><div class="bottom"><span class="roll"></span><button type="button" tabindex="-1" class="shutter" aria-label="Take photo"><span></span></button><span class="flip">${FLIP_ICON}</span></div><div class="flash"></div></div>`;
+    this.#root.innerHTML = STYLE8 + `<div class="sheet" aria-hidden="true"><div class="view"></div><div class="top">${FLASH_ICON}<span class="mode">PHOTO</span>${GRID_ICON}</div><div class="bottom"><span class="roll"></span><button type="button" tabindex="-1" class="shutter" aria-label="Take photo"><span></span></button><span class="flip">${FLIP_ICON}</span></div><div class="flash"></div></div>`;
     this.#applyImages();
     this.#applyState();
   }
@@ -3451,7 +3735,7 @@ var RING2 = `<svg width="${RING_SIZE}" height="${RING_SIZE}" viewBox="0 0 ${RING
   `class="vd-arc stroke-primary" stroke-linecap="round" stroke-dasharray="${RING_CIRCUMFERENCE}" stroke-dashoffset="${RING_CIRCUMFERENCE}"`
 ) + "</svg>";
 var PLACEHOLDER_RATIO = "3 / 4";
-var STYLE8 = "<style>@keyframes fileCardTintPulse{0%,100%{opacity:0.5}50%{opacity:0.68}}</style>";
+var STYLE9 = "<style>@keyframes fileCardTintPulse{0%,100%{opacity:0.5}50%{opacity:0.68}}</style>";
 var GeneratedImageWidget = class extends ElementBase {
   #root;
   #frame = 0;
@@ -3488,7 +3772,7 @@ var GeneratedImageWidget = class extends ElementBase {
     } else this.#render();
   }
   #render() {
-    this.#root.innerHTML = STYLE8 + `<div class="vd-card mx-auto ${this.full ? "w-full" : "w-3/4"}"><div class="rounded-lg border border-border bg-card text-card-foreground"><div class="p-1"><div class="vd-frame relative w-full overflow-hidden rounded-lg"><img class="vd-image h-full w-full object-cover opacity-0 transition-opacity duration-500 hidden" alt="${esc(this.alt)}"><div class="vd-pending absolute inset-0 grid place-items-center"><div aria-hidden="true" class="absolute inset-0 bg-muted" style="animation:fileCardTintPulse 3.5s ease-in-out infinite"></div><div class="relative"><div class="flex flex-col items-center gap-2 text-muted-foreground">` + RING2 + `<p class="vd-label mt-2 text-base font-medium text-muted-foreground">${esc(this.label)}</p></div></div></div></div></div></div></div>`;
+    this.#root.innerHTML = STYLE9 + `<div class="vd-card mx-auto ${this.full ? "w-full" : "w-3/4"}"><div class="rounded-lg border border-border bg-card text-card-foreground"><div class="p-1"><div class="vd-frame relative w-full overflow-hidden rounded-lg"><img class="vd-image h-full w-full object-cover opacity-0 transition-opacity duration-500 hidden" alt="${esc(this.alt)}"><div class="vd-pending absolute inset-0 grid place-items-center"><div aria-hidden="true" class="absolute inset-0 bg-muted" style="animation:fileCardTintPulse 3.5s ease-in-out infinite"></div><div class="relative"><div class="flex flex-col items-center gap-2 text-muted-foreground">` + RING2 + `<p class="vd-label mt-2 text-base font-medium text-muted-foreground">${esc(this.label)}</p></div></div></div></div></div></div></div>`;
     this.#applyRatio();
     this.#applyImage();
     this.#applyState();
@@ -3771,7 +4055,7 @@ var OrdersWidget = class extends ElementBase {
 };
 configProperties(OrdersWidget, ["orders", "expanded"]);
 define("vio-demo-orders-widget", OrdersWidget);
-var STYLE9 = `<style>
+var STYLE10 = `<style>
 :host { position: relative; width: 100%; height: 100%; overflow: hidden; box-sizing: border-box; }
 .frame { position: absolute; inset: 0; }
 .layer { position: absolute; inset: 0; background-repeat: no-repeat; }
@@ -3792,7 +4076,7 @@ var SiteBackdrop = class extends ElementBase {
       (key) => key === "image" ? this.#assignImage() : this.#applyStyle()
     );
     this.#root = attachStyledShadow(this);
-    this.#root.innerHTML = STYLE9 + '<div class="frame" aria-hidden="true"><div class="layer"></div><div class="layer"></div></div>';
+    this.#root.innerHTML = STYLE10 + '<div class="frame" aria-hidden="true"><div class="layer"></div><div class="layer"></div></div>';
     this.#applyStyle();
     this.#assignImage();
   }
@@ -3860,13 +4144,13 @@ var SiteActionsWidget = class extends ElementBase {
   }
   /** Mark one step queued, executing or completed, leaving the others as they are. */
   setStatus(index, state) {
-    const row = this.#root.querySelectorAll("[data-step]")[index];
-    if (!Number.isInteger(index) || !row) {
+    const row2 = this.#root.querySelectorAll("[data-step]")[index];
+    if (!Number.isInteger(index) || !row2) {
       throw new Error(`No step at index ${index}. Configured: ${this.steps.length} steps.`);
     }
     if (!STATES.includes(state)) throw new Error(`Unknown step state "${state}".`);
     this.#states[index] = state;
-    row.innerHTML = this.#row(index);
+    row2.innerHTML = this.#row(index);
   }
   /** Assigning steps starts every step queued. */
   #render() {
@@ -3881,7 +4165,7 @@ var SiteActionsWidget = class extends ElementBase {
 };
 configProperties(SiteActionsWidget, ["steps"]);
 define("vio-demo-site-actions-widget", SiteActionsWidget);
-var STYLE10 = `
+var STYLE11 = `
 :host { display: block; }
 .vd-xc {
   box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: clamp(14px, 6%, 24px);
@@ -3924,7 +4208,7 @@ var ExampleCheckout = class extends ElementBase {
     const rows = this.items.map(
       (item) => `<li class="vd-xc-item"><img class="vd-xc-thumb" src="${esc(item.image)}" alt=""><div class="vd-xc-info"><span class="vd-xc-name">${esc(item.name)}</span><span class="vd-xc-quantity">Qty ${esc(item.quantity)}</span></div><span class="vd-xc-price">${esc(item.price)}</span></li>`
     ).join("");
-    this.#root.innerHTML = `<style>${STYLE10}</style><div class="vd-xc"><h2 class="vd-xc-title">Your cart</h2><ul class="vd-xc-items">${rows}</ul><button type="button" tabindex="-1" class="vd-xc-button">Check out</button></div>`;
+    this.#root.innerHTML = `<style>${STYLE11}</style><div class="vd-xc"><h2 class="vd-xc-title">Your cart</h2><ul class="vd-xc-items">${rows}</ul><button type="button" tabindex="-1" class="vd-xc-button">Check out</button></div>`;
   }
 };
 configProperties(ExampleCheckout, ["items"]);
@@ -3968,18 +4252,22 @@ var MOBILE_STYLE = `
   box-shadow: inset 0 0 0 2px #3a3f47, 0 24px 64px rgb(0 0 0 / 22%);
 }
 .vd-bs .vd-bs-screen {
-  display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
+  position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
   background: #fff; border-radius: 34px;
+  /* Composited children (a sliding drawer, a filtered page) escape a rounded overflow clip in Chromium; a clip-path is honoured on the compositor. */
+  clip-path: inset(0 round 34px);
 }
+/* The screen area: between the address row and the home indicator strip. It clips and never scrolls; content fills it and scrolls itself. */
+.vd-bs .vd-bs-viewport { overflow: hidden; }
 .vd-bs .vd-bs-top { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; padding: 10px 14px 10px; background: #f7f8fa; border-bottom: 1px solid #e3e6ea; }
 .vd-bs .vd-bs-notch { width: 84px; height: 18px; border-radius: 9999px; background: #1f2329; }
 .vd-bs .vd-bs-address { align-self: stretch; justify-content: center; }
+/* The home indicator strip is the shell's: an opaque row below the screen area, inside the screen's rounded corners. */
 .vd-bs .vd-bs-home { flex-shrink: 0; height: 22px; display: grid; place-items: center; background: #fff; }
 .vd-bs .vd-bs-home i { display: block; width: 96px; height: 4px; border-radius: 9999px; background: #c4c9cf; }
 `;
 function chrome(root, style, markup) {
-  root.innerHTML = `<style>${BASE2}${style}
-</style>${markup}`;
+  root.innerHTML = `<style>${BASE2}${style}</style>${markup}`;
   return root.querySelector(".vd-bs-viewport");
 }
 var addressBar = `<div class="vd-bs-address">${LOCK}<span></span></div>`;
@@ -4020,7 +4308,7 @@ var MobileBrowserShell = class extends ElementBase {
     );
     this.#sync();
   }
-  /** The scrollable content area, for `dragScroll()` and `userScrollUntilVisible()`. */
+  /** The screen area: the box children fill. It clips and does not scroll. */
   get viewport() {
     return this.#viewport;
   }
@@ -4311,9 +4599,7 @@ function colourOptions(product, selected) {
   });
 }
 function sizeOptions(product, selected, shown = 4, start = 0) {
-  const all = product.sizes;
-  const sizes = all.length > shown ? [...all.slice(start, start + shown), `+${all.length - shown}`] : all;
-  return new ProductTextOptions({ label: "Size (EU)", options: sizes, selected });
+  return new ProductTextOptions({ label: "Size (EU)", options: product.sizes.slice(start, start + shown), selected });
 }
 function loafersCarousel({ selectable = false, druit = {}, krest = {}, maxwell = {} } = {}) {
   const cards = {
@@ -4486,28 +4772,22 @@ async function* reply(turn, script) {
   yield* streamAgentReply(message, script);
   return message;
 }
-function phoneLayers(phone, cameraOptions = {}) {
-  const backdrop = new BackdropBlur({ radius: 5, tint: "#f4f5f6B3" });
-  backdrop.className = "vdm-phone-layer";
-  backdrop.style.zIndex = "5";
-  const camera = new Camera({ image: asset("shopper-camera.jpg"), roll: asset("druit-tan.jpg"), ...cameraOptions });
-  camera.className = "vdm-phone-layer";
-  camera.style.zIndex = "6";
-  phone.append(backdrop, camera);
-  return { backdrop, camera };
+function phoneCamera(options = {}) {
+  const camera = new Camera({ image: asset("shopper-camera.jpg"), roll: asset("druit-tan.jpg"), ...options });
+  camera.className = "vdm-screen-fill";
+  return camera;
 }
 function phonePlacement(sceneWidth, sceneHeight, height = 0.98, x = 0.5) {
   const width = height * sceneHeight * (320 / 660) / sceneWidth;
   return { x, y: 0.5, anchor: "center", width, height };
 }
 function agentFrame() {
-  const bubble = new Bubble();
-  bubble.header.hidden = true;
-  const spacer = document.createElement("div");
-  spacer.slot = "header";
-  spacer.style.height = "16px";
-  bubble.append(spacer);
-  return bubble;
+  return new Bubble({ header: { collapsed: true } });
+}
+function agentDrawer() {
+  const drawer = new Drawer({ fullscreen: true, slide: "up", state: "closed", header: { collapsed: true } });
+  drawer.className = "vdm-screen-fill";
+  return drawer;
 }
 
 // ../demo/layout.js
@@ -4588,64 +4868,16 @@ var LAYOUTS = {
 function filmLayout(mountWidth) {
   return mountWidth < FILM_NARROW_BELOW ? LAYOUTS.narrow : LAYOUTS.wide;
 }
-var AGENT_MAX_WIDTH = 520;
-var FILM_CONTENT_MAX = 1600;
-var PHONE_WIDTH = { store: 393, camera: 393, checkout: 500 };
-var WIDE = { captionTop: 96, columnRight: 440, inset: 48, margin: 24 };
-var NARROW = { textBottom: 96, captionBottom: 72, inset: 14, margin: 16 };
-function filmRegions(stageW, H, narrow) {
-  const W = Math.min(stageW, FILM_CONTENT_MAX);
-  const ox = (stageW - W) / 2;
-  const shift = (r) => Object.fromEntries(Object.entries(r).map(([k, b]) => [k, { ...b, left: b.left + ox }]));
-  const regions = filmRegionsAt(W, H, narrow);
-  return Object.assign(shift(regions), { ox });
-}
-function filmRegionsAt(W, H, narrow) {
-  if (narrow) {
-    const { textBottom, captionBottom, inset: inset2, margin: margin2 } = NARROW;
-    return {
-      full: { left: 0, top: captionBottom, w: W, h: H - captionBottom },
-      // under the top caption
-      agentAlone: { left: inset2, top: captionBottom + 4, w: W - 2 * inset2, h: H - captionBottom - 4 - margin2 },
-      right: { left: inset2, top: textBottom, w: W - 2 * inset2, h: H - textBottom - margin2 },
-      // under the column text
-      rightTall: { left: 0, top: textBottom, w: W, h: H - textBottom }
-    };
-  }
-  const { captionTop, columnRight, inset, margin } = WIDE;
-  return {
-    full: { left: 0, top: captionTop, w: W, h: H - captionTop },
-    agentAlone: { left: 0, top: captionTop, w: W, h: H - captionTop - margin },
-    right: { left: columnRight, top: margin, w: W - columnRight - inset, h: H - 2 * margin },
-    // beside the column, the stage's full height
-    rightTall: { left: columnRight, top: captionTop, w: W - columnRight - inset, h: H - captionTop }
-  };
-}
-function placeBox(box, W, H) {
-  return { x: (box.left + box.w / 2) / W, y: (box.top + box.h / 2) / H, anchor: "center", width: box.w / W, height: box.h / H };
-}
-function agentBox(region, narrow) {
-  const w = Math.min(AGENT_MAX_WIDTH, narrow ? region.w : region.w - 32);
-  const h = narrow ? region.h : region.h - 16;
-  return { left: region.left + (region.w - w) / 2, top: region.top + (region.h - h) / 2, w, h };
-}
-function phoneBox(region, width, align = "top") {
-  const w = width;
-  const h = w / PHONE_RATIO;
-  const left = region.left + (region.w - w) / 2;
-  const top = align === "bottom" ? region.top + 0.98 * region.h - h : region.top + 0.02 * region.h;
-  return { left, top, w, h };
-}
 
 // ../demo/film.js
 var QUERY = "Help me find shoes for the office";
-var COLUMN_TALK = '<p class="vdm-kicker" style="color:#C79BF7">In the conversation</p><h3>It asks.<br> It compares.<br> <span class="serif gradtext">It recommends.</span></h3>';
-var COLUMN_TRYON = '<p class="vdm-kicker" style="color:#F58BC4">Try it on</p><h3>See it on you.<br> <span class="serif gradtext">Right in the chat.</span></h3><p>No pop-up, no new window. The preview appears in the conversation, next to the product.</p>';
-var COLUMN_CART = '<p class="vdm-kicker" style="color:#8FA8F7">At the cart</p><h3>Pick a size.<br> Add to cart.<br> <span class="serif gradtext">Check out.</span></h3><p>The shopper stays in the conversation until it\u2019s time to pay on the store.</p>';
-var CAP_SITE = 'Meet Vendio, right inside <span class="serif gradtext">your store.</span>';
-var CAP_TALK = 'Like your <span class="serif gradtext">best salesperson.</span>';
-var CAP_TRYON = 'Try it on, <span class="serif gradtext">right in the chat.</span>';
-var CAP_CART = 'From question to cart, <span class="serif gradtext">without leaving the chat.</span>';
+var SECTIONS = {
+  site: { kicker: "On your website", colour: "#7CC8FA", heading: 'Meet Vendio, right inside<br> <span class="serif gradtext">your store.</span>' },
+  talk: { kicker: "In the conversation", colour: "#C79BF7", heading: 'It asks.<br> It compares.<br> <span class="serif gradtext">It recommends.</span>' },
+  tryon: { kicker: "Try it on", colour: "#F58BC4", heading: 'See it on you.<br> <span class="serif gradtext">Right in the chat.</span>', body: "No pop-up, no new window. The preview appears in the conversation, next to the product." },
+  cart: { kicker: "At the cart", colour: "#8FA8F7", heading: 'Pick a size.<br> Add to cart.<br> <span class="serif gradtext">Check out.</span>', body: "The shopper stays in the conversation until it\u2019s time to pay on the store." }
+};
+var titleMarkup = ({ kicker, colour, heading, body }) => `<p class="vdm-kicker" style="color:${colour}">${kicker}</p><h3>${heading}</h3>${body ? `<p>${body}</p>` : ""}`;
 var STAGE = `
 <div class="vdm-ch vdm-ch-open">
   ${productGrid()}
@@ -4658,26 +4890,8 @@ var STAGE = `
     <p class="vdm-sub">At its heart, the AI Sales Assistant.</p>
   </div></div>
 </div>
-<div class="vdm-ch vdm-ch-site">
-  <p class="vdm-cap vdm-cap--top">${CAP_SITE}</p>
-  <vio-demo-scene class="vdm-scene vdm-scene-full" data-scene="site"></vio-demo-scene>
-</div>
-<div class="vdm-ch vdm-ch-talk">
-  <div class="vdm-col">${COLUMN_TALK}</div>
-  <p class="vdm-cap">${CAP_TALK}</p>
-</div>
-<div class="vdm-ch vdm-ch-tryon">
-  <div class="vdm-col vdm-fade" data-col="tryon">${COLUMN_TRYON}</div>
-  <div class="vdm-col vdm-fade" data-col="cart">${COLUMN_CART}</div>
-  <vio-demo-scene class="vdm-scene vdm-scene-camera" data-scene="camera"></vio-demo-scene>
-  <p class="vdm-cap" data-cap="tryon">${CAP_TRYON}</p>
-  <p class="vdm-cap" data-cap="cart">${CAP_CART}</p>
-</div>
-<vio-demo-scene class="vdm-scene vdm-scene-agent" data-scene="agent"></vio-demo-scene>
-<div class="vdm-ch vdm-ch-checkout">
-  <p class="vdm-cap vdm-cap--top">${CAP_CART}</p>
-  <div class="vdm-col">${COLUMN_CART}</div>
-  <vio-demo-scene class="vdm-scene vdm-scene-right-tall" data-scene="checkout"></vio-demo-scene>
+<div class="vdm-ch vdm-ch-story">
+  <div class="vdm-col vdm-fade" data-title></div>
 </div>
 <div class="vdm-ch vdm-ch-end">
   <div class="vdm-end"><div class="vdm-end-inner">
@@ -4695,60 +4909,89 @@ function filmLayoutName(mount) {
 }
 function buildFilm(mount) {
   const layout = filmLayout(mount.clientWidth || 1136);
+  const narrow = layout.name === "narrow";
   mount.dataset.vendioFilmLayout = layout.name;
   const stage = document.createElement("div");
-  stage.className = `vdm-film${layout.name === "narrow" ? " vdm-film--narrow" : ""}`;
+  stage.className = `vdm-film${narrow ? " vdm-film--narrow" : ""}`;
   mount.append(stage);
-  return { sequence: () => film(stage, layout.name === "narrow") };
+  const fit = () => {
+    if (stage.querySelector(".vdm-hook")) fitTitles(stage);
+  };
+  const refit = new ResizeObserver(fit);
+  refit.observe(stage);
+  document.fonts.addEventListener("loadingdone", fit);
+  return { sequence: () => film(stage), dispose: () => {
+    refit.disconnect();
+    document.fonts.removeEventListener("loadingdone", fit);
+  } };
 }
-function storePhone(address = "brando.com.au") {
-  const phone = new MobileBrowserShell({ address });
-  phone.innerHTML = storeMockup("mobile");
-  return phone;
+var TITLE_MAX = { wide: { hook: 80, title: 60, col: 52, end: 62 }, narrow: { col: 26 } };
+var TITLE_FILL = 0.85;
+function widestLineAt100(el) {
+  const saved = el.getAttribute("style");
+  el.style.cssText = `${saved ?? ""};font-size:100px;width:max-content;position:static;inset:auto;padding:0;margin:0;visibility:hidden`;
+  const width = el.getBoundingClientRect().width;
+  if (saved === null) el.removeAttribute("style");
+  else el.setAttribute("style", saved);
+  return width;
 }
-async function* film(stage, narrow) {
-  stage.innerHTML = STAGE;
-  const W = stage.clientWidth;
-  const H = stage.clientHeight;
-  const R = filmRegions(W, H, narrow);
-  stage.style.setProperty("--vdm-ox", `${R.ox}px`);
-  const P = (box) => placeBox(box, W, H);
-  const phoneW = (px, share) => narrow ? Math.min(px, share * W) : px;
+function fitTitles(stage) {
+  const narrow = stage.classList.contains("vdm-film--narrow");
+  const max = TITLE_MAX[narrow ? "narrow" : "wide"];
   const q = (selector) => stage.querySelector(selector);
-  const scenes = {
-    site: q('[data-scene="site"]'),
-    agent: q('[data-scene="agent"]'),
-    camera: q('[data-scene="camera"]'),
-    checkout: q('[data-scene="checkout"]')
-  };
-  const layer = {
-    open: q(".vdm-ch-open"),
-    title: q(".vdm-ch-title"),
-    site: q(".vdm-ch-site"),
-    talk: q(".vdm-ch-talk"),
-    tryon: q(".vdm-ch-tryon"),
-    checkout: q(".vdm-ch-checkout"),
-    end: q(".vdm-ch-end")
-  };
-  const cap = {
-    site: q(".vdm-ch-site .vdm-cap"),
-    talk: q(".vdm-ch-talk .vdm-cap"),
-    tryon: q('[data-cap="tryon"]'),
-    cart: q('[data-cap="cart"]'),
-    checkout: q(".vdm-ch-checkout .vdm-cap")
-  };
-  const col = { tryon: q('[data-col="tryon"]'), cart: q('[data-col="cart"]') };
-  yield fadeOut(scenes.agent, { duration: 0 });
+  const fit = (available, widest2, cap) => Math.max(14, Math.min(cap, Math.floor(100 * available * TITLE_FILL / widest2)));
+  const pad = (el) => parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).paddingRight);
+  const set = (name, px) => stage.style.setProperty(`--vdm-h-${name}`, `${px}px`);
+  const col = q("[data-title]");
+  const probe = document.createElement("h3");
+  col.append(probe);
+  let widest = 0;
+  for (const { heading } of Object.values(SECTIONS)) {
+    probe.innerHTML = heading;
+    widest = Math.max(widest, widestLineAt100(probe));
+  }
+  probe.remove();
+  set("col", fit(col.clientWidth, widest, max.col));
+  if (narrow) return;
+  const W = stage.clientWidth;
+  const hook = q(".vdm-hook");
+  const title = q(".vdm-title");
+  const end = q(".vdm-end h3");
+  set("hook", fit(W - pad(hook), widestLineAt100(hook), max.hook));
+  set("title", fit(W - pad(title), widestLineAt100(title.querySelector("h3")), max.title));
+  set("end", fit(W - 96, widestLineAt100(end), max.end));
+}
+function storePage(ask) {
+  const holder = document.createElement("div");
+  holder.innerHTML = storeMockup("mobile");
+  const page = holder.firstElementChild;
+  ask.className = "vdm-store-ask";
+  page.querySelector(".vdm-store-hero").after(ask);
+  return page;
+}
+async function* film(stage) {
+  stage.innerHTML = STAGE;
+  await document.fonts.ready;
+  fitTitles(stage);
+  const q = (selector) => stage.querySelector(selector);
+  const layer = { open: q(".vdm-ch-open"), title: q(".vdm-ch-title"), story: q(".vdm-ch-story"), end: q(".vdm-ch-end") };
+  const titleBox = q("[data-title]");
+  async function* section(key) {
+    if (titleBox.innerHTML) {
+      yield fadeOut(titleBox, { duration: 350 });
+    }
+    titleBox.innerHTML = titleMarkup(SECTIONS[key]);
+    yield fadeIn(titleBox, { duration: 500 });
+  }
   const grid = q(".vdm-grid--products");
   grid.animate([{ transform: "translateY(0)" }, { transform: "translateY(-150px)" }], { duration: 6500, easing: "linear", fill: "forwards" });
-  yield fadeIn(layer.open, { duration: 1e3 });
-  yield fadeIn(q(".vdm-hook"), { duration: 900 });
-  yield delay(3400);
-  yield fadeOut(layer.open, { duration: 600 });
-  yield fadeIn(layer.title, { duration: 700 });
-  yield delay(4e3);
-  yield fadeOut(layer.title, { duration: 600 });
-  const phone = storePhone();
+  yield fadeIn(layer.open, { duration: 800 });
+  yield fadeIn(q(".vdm-hook"), { duration: 700 });
+  yield delay(2400);
+  yield fadeOut(layer.open, { duration: 450 });
+  yield fadeIn(layer.title, { duration: 600 });
+  yield delay(3200);
+  yield fadeOut(layer.title, { duration: 450 });
   const ask = new AskPanel({
     heading: "Need a hand?",
     expanded: true,
@@ -4758,26 +5001,24 @@ async function* film(stage, narrow) {
       { label: "Find my size", icon: "ruler" }
     ]
   });
-  yield concurrent(fadeOut(phone, { duration: 0 }), fadeOut(ask, { duration: 0 }));
-  scenes.site.add(phone, P(phoneBox(R.full, phoneW(PHONE_WIDTH.store, 0.84))));
-  const askWidth = narrow ? Math.min(AGENT_MAX_WIDTH, 0.92 * W) : AGENT_MAX_WIDTH;
-  scenes.site.add(ask, { x: (R.full.left + R.full.w / 2) / W, y: (R.full.top + R.full.h * (narrow ? 0.45 : 0.5)) / H, anchor: "center", width: askWidth / W });
-  bringToFront(ask);
-  yield fadeIn(layer.site, { duration: 0 });
-  yield fadeIn(cap.site, { duration: 700 });
-  yield fadeIn(phone, { duration: 600 });
-  yield delay(1400);
-  yield fadeIn(ask, { from: { y: 12 }, duration: 450, easing: "ease-out" });
-  yield delay(1500);
+  const phone = new MobileBrowserShell({ address: "brando.com.au" });
+  phone.className = "vdm-film-phone";
+  const page = storePage(ask);
+  const drawer = agentDrawer();
+  const camera = phoneCamera();
+  phone.append(page, drawer, camera);
+  const { conversation, userMessageInput, toast, checkout, actions } = drawer;
+  yield fadeOut(phone, { duration: 0 });
+  layer.story.append(phone);
+  yield fadeIn(layer.story, { duration: 0 });
+  yield* section("site");
+  yield fadeIn(phone, { duration: 450 });
+  yield delay(350);
+  page.classList.add("vdm-store--dimmed");
+  yield delay(550);
   yield* ask.tapQuestion(QUERY);
-  yield delay(250);
-  yield concurrent(fadeOut(phone, { duration: 450 }), fadeOut(ask, { duration: 450 }));
-  const bubble = agentFrame();
-  const { conversation, userMessageInput, toast, checkout } = bubble;
-  yield fadeOut(bubble, { duration: 0 });
-  scenes.agent.add(bubble, P(agentBox(R.agentAlone, narrow)));
-  yield fadeIn(scenes.agent, { duration: 0 });
-  yield fadeIn(bubble, { from: { y: 56 }, duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+  yield delay(150);
+  yield drawer.open();
   const opening = yield* userTurn(conversation, QUERY);
   const wear = wearQuestion();
   yield* reply(opening, function* ({ status }) {
@@ -4785,105 +5026,89 @@ async function* film(stage, narrow) {
     yield WEAR_PROMPT;
     yield wear;
   });
-  yield delay(2600);
-  yield concurrent(fadeOut(cap.site, { duration: 500 }), fadeOut(layer.site, { duration: 500 }));
-  yield concurrent(
-    scenes.agent.position(bubble, { ...P(agentBox(R.right, narrow)), duration: 550, easing: "cubic-bezier(.4,0,.2,1)" }),
-    fadeIn(layer.talk, { duration: 600 }),
-    fadeIn(cap.talk, { duration: 700 })
-  );
-  yield delay(700);
+  yield delay(2e3);
+  yield* section("talk");
   const answer = newTurn(conversation);
   yield* answerQuestion(answer, wear, WEAR_ANSWER);
   yield conversation.scrollToTurn(answer);
   const { carousel, cards } = loafersCarousel({ selectable: true });
   yield* reply(answer, function* ({ status }) {
     status.textContent = CHECKING;
-    yield delay(900);
+    yield delay(700);
     yield SHORTLIST_INTRO;
-    yield delay(500);
+    yield delay(400);
     yield carousel;
   });
-  yield delay(1800);
+  yield userScrollUntilVisible(conversation, carousel, { buffer: { bottom: 100 } });
+  yield delay(2200);
   const compare = newTurn(conversation);
-  yield* selectAndCompareProducts(bubble.actions, compare, carousel, [cards.druit, cards.krest]);
+  yield* selectAndCompareProducts(actions, compare, carousel, [cards.druit, cards.krest]);
   yield conversation.scrollToTurn(compare);
   const comparison = comparisonCarousel();
   yield* reply(compare, function* ({ status }) {
     status.textContent = "Comparing\u2026";
-    yield delay(800);
+    yield delay(600);
     yield COMPARISON_INTRO;
-    yield delay(500);
+    yield delay(400);
     yield comparison.carousel;
   });
-  yield delay(4500);
+  yield userScrollUntilVisible(conversation, comparison.carousel, { buffer: { bottom: 100 } });
+  yield delay(3500);
   const which = newTurn(conversation);
   yield* typeAndSendMessage(userMessageInput, which, "Which one would you recommend?");
   yield conversation.scrollToTurn(which);
   const pick = productCard(brando.druit, { layout: "horizontal", note: DRUIT_NOTE });
   yield* reply(which, function* ({ status }) {
     status.textContent = "Thinking\u2026";
-    yield delay(600);
-    yield RECOMMENDATION;
     yield delay(500);
+    yield RECOMMENDATION;
+    yield delay(400);
     yield pick;
   });
-  yield delay(4500);
-  yield fadeOut(layer.talk, { duration: 500 });
-  yield fadeIn(layer.tryon, { duration: 0 });
-  yield concurrent(fadeIn(col.tryon, { duration: 600 }), fadeIn(cap.tryon, { duration: 700 }));
-  yield delay(600);
+  yield delay(3200);
+  yield* section("tryon");
+  const unsure = newTurn(conversation);
+  yield* typeAndSendMessage(userMessageInput, unsure, "I\u2019m not sure it\u2019s the right look for me.");
+  yield conversation.scrollToTurn(unsure);
   const upload = new FileSolicitWidget({
     label: "Take a photo",
     description: "A full-length photo, facing the camera, works best.",
     icon: "camera"
   });
-  const unsure = newTurn(conversation);
-  yield* typeAndSendMessage(userMessageInput, unsure, "I\u2019m not sure it\u2019s the right look for me.");
-  yield conversation.scrollToTurn(unsure);
   yield* reply(unsure, function* ({ status }) {
     status.textContent = "Thinking\u2026";
     yield "Want to see how the Druit looks on you? Take a photo and I\u2019ll show you.";
-    yield delay(500);
+    yield delay(400);
     yield upload;
   });
   yield userScrollUntilVisible(conversation, upload, { buffer: { bottom: 40 } });
-  yield delay(1800);
+  yield delay(1200);
   yield tap(upload.uploadButton);
-  yield fadeOut(bubble, { duration: 450 });
-  const cameraPhone = storePhone();
-  const { camera } = phoneLayers(cameraPhone, narrow ? { fit: "auto 94%", position: "center top" } : {});
-  const cameraBox = P(phoneBox(R.right, phoneW(PHONE_WIDTH.camera, 0.95), "bottom"));
-  const offstage = 1 + cameraBox.height / 2 + 0.02;
-  camera.state = "open";
-  scenes.camera.add(cameraPhone, { ...cameraBox, y: offstage });
-  yield scenes.camera.position(cameraPhone, { y: cameraBox.y, duration: 550 });
-  yield delay(1800);
+  yield camera.open();
+  yield delay(1300);
   yield tap(camera.shutterButton);
   yield camera.capture();
-  yield delay(1e3);
-  yield scenes.camera.position(cameraPhone, { y: offstage, duration: 450 });
-  scenes.camera.remove(cameraPhone);
-  yield fadeIn(bubble, { from: { y: 16 }, duration: 500, easing: "ease-out" });
+  yield delay(700);
+  yield camera.close();
   upload.state = "uploading";
-  yield delay(900);
+  yield delay(700);
   upload.state = "done";
-  yield delay(450);
+  yield delay(300);
   const uploaded = yield* userTurn(conversation, "I've uploaded the image.");
   const preview = new GeneratedImageWidget({ alt: "Preview of the shopper wearing the Druit loafers in tan" });
   yield* reply(uploaded, function* ({ status }) {
     status.textContent = "Working on your preview\u2026";
-    yield delay(1400);
+    yield delay(1200);
     yield "Here you are in the Druit, tan, with navy chinos:";
     yield delay(400);
     yield preview;
   });
-  yield delay(3e3);
+  yield delay(2e3);
   preview.image = asset("shopper-druit.jpg");
   preview.state = "loaded";
-  yield delay(1200);
+  yield delay(900);
   yield userScrollUntilVisible(conversation, preview, { buffer: { bottom: 100 } });
-  yield delay(3200);
+  yield delay(2600);
   const liked = newTurn(conversation);
   yield* typeAndSendMessage(userMessageInput, liked, "I like it");
   yield conversation.scrollToTurn(liked);
@@ -4892,32 +5117,27 @@ async function* film(stage, narrow) {
   const buy = productCard(brando.druit, { layout: "horizontal", collapsed: true, options: [colours, sizes] });
   yield* reply(liked, function* ({ status }) {
     status.textContent = "Thinking\u2026";
-    yield delay(700);
-    yield `Great choice. ${PICK_SIZE}`;
     yield delay(500);
+    yield `Great choice. ${PICK_SIZE}`;
+    yield delay(400);
     yield buy;
   });
-  yield delay(1800);
-  yield concurrent(fadeOut(col.tryon, { duration: 500 }), fadeOut(cap.tryon, { duration: 500 }));
-  yield concurrent(fadeIn(col.cart, { duration: 600 }), fadeIn(cap.cart, { duration: 700 }));
+  yield delay(1400);
+  yield* section("cart");
   yield userScrollUntilVisible(conversation, buy, { buffer: { bottom: 100 } });
   yield sizes.tapOption("42");
-  yield delay(700);
+  yield delay(500);
   yield* addProductToCart(buy, toast, checkout);
-  yield delay(2600);
+  yield delay(1800);
   yield tap(checkout.checkoutButton);
-  yield concurrent(fadeOut(bubble, { duration: 450 }), fadeOut(layer.tryon, { duration: 450 }));
-  const checkoutPhone = storePhone("brando.com.au/checkout");
-  checkoutPhone.replaceChildren(checkoutPage([DRUIT_CART_ITEM], { top: true }));
-  yield fadeOut(checkoutPhone, { duration: 0 });
-  scenes.checkout.add(checkoutPhone, P(phoneBox(R.rightTall, phoneW(PHONE_WIDTH.checkout, 0.95))));
-  yield fadeIn(layer.checkout, { duration: 0 });
-  yield concurrent(fadeIn(cap.checkout, { duration: 500 }), fadeIn(checkoutPhone, { duration: 500 }));
-  yield delay(3800);
-  yield fadeOut(layer.checkout, { duration: 600 });
-  yield fadeIn(layer.end, { duration: 700 });
+  yield drawer.close();
+  page.replaceWith(checkoutPage([DRUIT_CART_ITEM], { top: true }));
+  phone.address = "brando.com.au/checkout";
+  yield delay(2800);
+  yield fadeOut(layer.story, { duration: 500 });
+  yield fadeIn(layer.end, { duration: 600 });
   yield q(".vdm-end-line").animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-    duration: 1400,
+    duration: 1200,
     easing: "ease-out",
     fill: "forwards"
   }).finished;
@@ -4931,11 +5151,12 @@ var HERO = {
   /** The window's one size per layout, and where it sits alone and beside the agent (scene fractions). */
   window: {
     wide: { width: 0.9, height: 0.9, alone: { x: 0.05, y: 0.05 }, beside: { x: 0, y: 0 } },
-    narrow: { width: 0.92, height: 0.88, alone: { x: 0.04, y: 0.04 }, beside: { x: 0, y: 0 } }
+    narrow: { width: 1, height: 0.9, alone: { x: 0, y: 0.04 }, beside: { x: 0, y: 0 } }
+    // the full width of the area
   },
-  /** The agent frame, flush with the bottom-right corner: up to 400px wide on wide mounts, 90% on narrow. */
+  /** The agent frame, flush with the bottom-right corner: up to 400px wide on wide mounts, 94% on narrow. */
   chat(layout, mountWidth) {
-    const width = layout === "narrow" ? 0.9 : Math.min(0.74, 400 / mountWidth);
+    const width = layout === "narrow" ? 0.94 : Math.min(0.74, 400 / mountWidth);
     const height = 0.86;
     return { x: 1 - width / 2, y: 1 - height / 2, anchor: "center", width, height };
   },
@@ -5022,28 +5243,16 @@ async function* hero(scene, mount) {
 var REQUEST = "A coffee machine with a grinder, under $1,000";
 var YES = "Yes, mostly flat whites and lattes";
 var NO = "No, mostly black coffee";
-var STEPS = [
-  ["understand", "#7CC8FA", "UNDERSTAND", "Budget up to $1,000 \xB7 Must have a built-in grinder \xB7 For home use"],
-  ["reason", "#C79BF7", "REASON", "Checks specs, price and stock \xB7 Narrows the range to three strong matches"],
-  ["ask", "#F58BC4", "ASK", "One question changes the answer: \u201CDo you mostly drink milk-based coffees?\u201D"],
-  ["act", "#6BE3C2", "ACT", "Shows the machine suited to milk drinks \xB7 The shopper picks it and a milk jug \xB7 Adds both to cart"]
-];
 var SHORTLIST_INTRO2 = "Three machines under $1,000 with a built-in grinder:";
 var MILK_QUESTION = "Do you mostly drink milk-based coffees?";
 var PICK_INTRO = "The Barista Express has a steam wand for milk. Here it is with a matching jug:";
-function stepsMarkup() {
-  return `<div class="vdm-ag-steps">${STEPS.map(
-    ([key, colour, label, text]) => `<div class="vdm-ag-row" data-row="${key}"><span class="vdm-ag-label" style="color:${colour}">${label}</span><span class="vdm-ag-text">${text}</span></div>`
-  ).join("")}</div>`;
-}
-var PANEL = `${stepsMarkup()}<div class="vdm-ag-convo"></div>`;
+var PANEL = '<div class="vdm-ag-convo"></div>';
 function buildAgentic(mount) {
   return { sequence: () => agentic(mount) };
 }
 async function* agentic(mount) {
   mount.innerHTML = PANEL;
   const q = (selector) => mount.querySelector(selector);
-  const row = Object.fromEntries(STEPS.map(([key]) => [key, q(`[data-row="${key}"]`)]));
   const box = q(".vdm-ag-convo");
   const conversation = new Conversation();
   const toast = new Toast();
@@ -5053,9 +5262,7 @@ async function* agentic(mount) {
   yield fadeIn(box, { duration: 400 });
   yield delay(400);
   const request = yield* userTurn(conversation, REQUEST);
-  yield fadeIn(row.understand, { duration: 500 });
   yield delay(2200);
-  yield fadeIn(row.reason, { duration: 500 });
   const shortlist = coffeeShortlist();
   yield* reply(request, function* ({ status }) {
     status.textContent = "Checking the range\u2026";
@@ -5065,7 +5272,6 @@ async function* agentic(mount) {
     yield shortlist;
   });
   yield delay(3800);
-  yield fadeIn(row.ask, { duration: 500 });
   const question = new SelectorWidget({ compact: true, options: [{ label: YES }, { label: NO }] });
   yield* reply(request, function* ({ status }) {
     status.textContent = "Thinking\u2026";
@@ -5079,7 +5285,6 @@ async function* agentic(mount) {
   yield* answerQuestion(answer, question, YES);
   yield conversation.scrollToTurn(answer);
   yield delay(600);
-  yield fadeIn(row.act, { duration: 500 });
   const { list } = coffeePick();
   yield* reply(answer, function* ({ status }) {
     status.textContent = "Thinking\u2026";
@@ -5223,13 +5428,14 @@ var VIGNETTES = {
     const blur = new BackdropBlur({ radius: 5, tint: "#ffffffB3" });
     const phone = new MobileBrowserShell({ address: "store.example" });
     phone.innerHTML = storeMockup("mobile");
-    const { camera } = phoneLayers(phone, { image: asset("room-camera.jpg"), roll: asset("coffee-table.jpg") });
+    const camera = phoneCamera({ image: asset("room-camera.jpg"), roll: asset("coffee-table.jpg") });
+    phone.append(camera);
     const offStage = 1.8;
     const inView = 0.4;
-    const phoneBox2 = phonePlacement(sceneWidth, sceneHeight, 1.3, 0.5);
+    const phoneBox = phonePlacement(sceneWidth, sceneHeight, 1.3, 0.5);
     yield fadeOut(blur, { duration: 0 });
     scene.add(blur, { width: 1, height: 1 });
-    scene.add(phone, { ...phoneBox2, y: offStage });
+    scene.add(phone, { ...phoneBox, y: offStage });
     camera.state = "open";
     const ask = yield* userTurn(conversation, ROOM_ASK);
     const upload = new FileSolicitWidget({
@@ -5310,18 +5516,8 @@ function mountRegion(mount) {
     new MutationObserver(() => host.rebuild()).observe(mount, { attributes: true, attributeFilter: ["data-scenario"] });
   }
   if (name === "film") {
-    let width = mount.clientWidth;
-    let timer;
     new ResizeObserver(() => {
-      if (!mount.dataset.vendioFilmLayout) return;
-      const crossed = filmLayoutName(mount) !== mount.dataset.vendioFilmLayout;
-      const moved = Math.abs(mount.clientWidth - width) > 24;
-      if (!crossed && !moved) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        width = mount.clientWidth;
-        host.rebuild();
-      }, crossed ? 0 : 400);
+      if (mount.dataset.vendioFilmLayout && filmLayoutName(mount) !== mount.dataset.vendioFilmLayout) host.rebuild();
     }).observe(mount);
   }
 }
@@ -5354,6 +5550,16 @@ sweep();
 window.vendioSiteDemos = { hosts, events, mountRegion };
 
 </script>
+<style>
+/* The journey steps on phones: the number sits in the top-right corner of its box, and the line through the numbers goes. */
+@media (max-width: 640px) {
+  #journey .vd-step { position: relative; }
+  #journey .vd-step-num { position: absolute; top: 14px; right: 14px; margin: 0; z-index: 1; }
+}
+/* The line through the numbers only reads when all four sit in one row: four 240px columns and three 20px gaps. */
+#journey .vd-steps { container-type: inline-size; }
+@container (max-width: 1019px) { #journey .vd-step-line { display: none; } }
+</style>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -5451,9 +5657,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 </div>
-</section>
-
-<!-- CTA panel -->
+</section><!-- CTA panel -->
 <section class="r-secb" style="padding: 0 0 112px">
 <div class="wrap">
 <div class="r-cta" style="background: #EEF6FD; border-radius: 28px; padding: 64px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; position: relative; overflow: hidden">
@@ -5486,7 +5690,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div style="flex: 1 1 440px; min-width: 0; background: #0D1422; color: #ffffff; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden">
 <div class="gradline" style="position: absolute; top: 0; left: 0; right: 0"></div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #7CC8FA">Inside one conversation</span><span style="font-size: 11px; color: #8D9AA8">Illustrative</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #7CC8FA">Inside one conversation</span></div>
 <div data-vendio-demo="agentic" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 14px"></div>
 </div>
 </div>
@@ -5505,12 +5709,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="lede" style="max-width: 680px; margin: 0 auto">Vendio guides shoppers through every stage, carrying their context from one step to the next, learning from the conversation, improving the next shopping experience. <b>Here's how that feels for your shoppers.</b></p>
 </div>
 
-<div style="position: relative">
-<div class="gradline" style="position: absolute; left: 12%; right: 12%; top: 23px" aria-hidden="true"></div>
+<div class="vd-steps" style="position: relative">
+<div class="gradline vd-step-line" style="position: absolute; left: 12%; right: 12%; top: 23px" aria-hidden="true"></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; position: relative">
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #e91e8f; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">01</div>
+<div class="vd-step" style="display: flex; flex-direction: column; gap: 20px">
+<div class="vd-step-num" style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #e91e8f; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">01</div>
 <div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
 <p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Discover</p>
 <h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; min-height: 50px; margin-bottom: 18px">Find the<br>right products</h3>
@@ -5519,8 +5723,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #a855f7; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">02</div>
+<div class="vd-step" style="display: flex; flex-direction: column; gap: 20px">
+<div class="vd-step-num" style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #a855f7; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">02</div>
 <div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
 <p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Decide</p>
 <h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; min-height: 50px; margin-bottom: 18px">Choose with<br>confidence</h3>
@@ -5529,8 +5733,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #6A8CF4; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">03</div>
+<div class="vd-step" style="display: flex; flex-direction: column; gap: 20px">
+<div class="vd-step-num" style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #6A8CF4; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">03</div>
 <div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
 <p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">Buy</p>
 <h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; min-height: 50px; margin-bottom: 18px">Purchase inside<br>the chat</h3>
@@ -5539,8 +5743,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<div style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #22d3ee; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">04</div>
+<div class="vd-step" style="display: flex; flex-direction: column; gap: 20px">
+<div class="vd-step-num" style="width: 48px; height: 48px; border-radius: 50%; background: #ffffff; border: 2px solid #22d3ee; display: grid; place-items: center; font-size: 14px; font-weight: 600; margin: 0 auto">04</div>
 <div style="background: #ffffff; border: 1px solid #E1E8ED; border-radius: 18px; padding: 28px; flex: 1">
 <p style="font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #0A6AAE; margin-bottom: 8px">After the sale</p>
 <h3 style="font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; min-height: 50px; margin-bottom: 18px">Support that<br>brings them back</h3>
@@ -5618,9 +5822,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p style="font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #56616B">Illustrative conversation</p>
 <h3 style="font-size: 24px; font-weight: 500; letter-spacing: -.02em"><span data-field="title">Help shoppers find the right product</span></h3>
 <div data-vendio-demo="scenarios" data-scenario="discover"></div>
-<p style="font-size: 13px; font-weight: 600; color: #0A6AAE">Source: <span data-field="source">Catalogue-powered recommendations</span></p>
-<span style="align-self: flex-start; font-size: 13px; font-weight: 600; border: 1px solid #C5D0D8; border-radius: 999px; padding: 9px 16px"><span data-field="next">Explore matched products →</span></span>
-<p style="font-size: 12px; color: #56616B; margin-top: auto">Illustrative experience, not a live AI integration. Final behaviour depends on the organisation's connected data and configuration.</p>
 </div>
 </div>
 </div>
@@ -5629,6 +5830,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Q&A (hidden; switch on with the showFaq tweak) -->
 
 
+<!-- CTA panel -->
 
 
 <!-- Let's talk -->
@@ -5667,6 +5869,9 @@ hbspt.forms.create({
 </div>
 </section>
 
+<!-- Footer -->
+
+
 </div>
 <script>
 (function(){
@@ -5681,6 +5886,8 @@ hbspt.forms.create({
   var burger = document.getElementById('vd-burger'), menu = document.getElementById('vd-mobile-menu');
   function setMenu(open){ menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); burger.querySelector('.r-bars').setAttribute('data-open', open); }
   if (burger && menu) { burger.addEventListener('click', function(){ setMenu(menu.hidden); }); menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); }); }
+  var form = document.getElementById('vd-form');
+  if (form) form.addEventListener('submit', function(e){ e.preventDefault(); /* TODO: connect to CRM / form handler */ var s=document.getElementById('vd-sent'); if (s) s.hidden=false; });
 })();
 </script>
 <script>
